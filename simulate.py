@@ -1,18 +1,21 @@
-"""100日程のシミュレーションを実行し、output/ に結果を書き出す。"""
+"""100回の開催をシミュレーションし、output/ に結果を書き出す。"""
 import csv
 import json
 import random
 from collections import Counter
+from itertools import combinations
 from multiprocessing import Pool
 from pathlib import Path
 
-from matching import STRENGTH, DayMatcher, Player, evaluate, optimum, rank_counts
+from matching import STRENGTH, DayMatcher, Player, evaluate, rank_counts, unpack
 
 SEED = 2026
-DAYS = 100
+DAYS = 100  # 開催回数
 WORKERS = 4
 ROUNDS = 10
-ATTENDANCE = 24
+# 2026年12月の実際の開催: {参加人数: 回数}
+# 定員24人の回に限り、同じ日時に複数の回があれば参加者の多い回を採り、5人未満の回を除いた18回
+ACTUAL = {8: 1, 11: 1, 12: 2, 13: 1, 14: 1, 15: 1, 17: 1, 18: 2, 21: 3, 22: 2, 24: 3}
 MEMBERS = {"A1": 80, "A2": 80, "B1": 50, "B2": 50, "C1": 40, "C2": 40, "D1": 10, "D2": 10, "E": 5}
 OUT = Path(__file__).parent / "output"
 
@@ -21,25 +24,54 @@ def make_members():
     return [Player(f"{d}_{i}", d) for d, n in MEMBERS.items() for i in range(1, n + 1)]
 
 
-def assign_causes(violations, total_is_odd, lower_bound):
-    """2試合分の違反それぞれに原因を付ける。lower_bound はその2試合の最少違反数。"""
-    ordered = sorted(violations, key=lambda v: v["diff"] % 2 == 0)  # 奇数差を先に
-    for i, v in enumerate(ordered):
-        if i >= lower_bound:
-            v["cause"] = "アルゴリズム起因"
-        elif i == 0 and total_is_odd:
-            v["cause"] = "合計が奇数"
-        else:
-            v["cause"] = "ランク構成"
+def allocate(actual, total):
+    """実際の回数の比で total 回を割り当てる(最大剰余法)。
+
+    まず total × 回数 ÷ 総回数 の整数部分を割り当て、残りを小数部分の大きい順に1回ずつ配る。
+    小数部分が同じ人数どうしでは、平均参加人数が実際に最も近くなる選び方をする。
+    """
+    n = sum(actual.values())
+    result = {k: total * c // n for k, c in actual.items()}
+    remainder = {k: total * c % n for k, c in actual.items()}
+    left = total - sum(result.values())
+    for level in sorted(set(remainder.values()), reverse=True):
+        tied = [k for k in actual if remainder[k] == level]
+        if len(tied) > left:
+            now = sum(k * c for k, c in result.items())
+            target = total * sum(k * c for k, c in actual.items()) / n
+            tied = min(combinations(tied, left), key=lambda ks: abs(now + sum(ks) - target))
+        for k in tied:
+            result[k] += 1
+        left -= len(tied)
+        if left == 0:
+            return result
+
+
+def draw_attendance(members, rng):
+    """100回分の参加人数を並べ、各回の参加者を無作為に抽選する。"""
+    sizes = [k for k, c in allocate(ACTUAL, DAYS).items() for _ in range(c)]
+    rng.shuffle(sizes)
+    return [(day, rng.sample(members, size)) for day, size in enumerate(sizes, 1)]
+
+
+def assign_causes(rows):
+    """1試合分の、均等でないコートに原因を付ける。
+
+    出場者全員の合計が奇数なら、少なくとも1コートは均等にできない。残りはランク構成による。
+    """
+    odd = sum(r["sum1"] + r["sum2"] for r in rows) % 2
+    for r in sorted((r for r in rows if r["diff"]), key=lambda r: r["diff"] % 2 == 0):
+        r["cause"] = "合計が奇数" if odd else "ランク構成"
+        odd = 0
 
 
 def simulate_day(job):
     day, players = job
     rng = random.Random(f"{SEED}-{day}")  # 日ごとに独立。並列でも結果は変わらない
-    matcher = DayMatcher(players, rng)
+    matcher = DayMatcher(players, rng, ROUNDS)
     counts = rank_counts(players)
     total = sum(STRENGTH[p.rank] for p in players)
-    bound = optimum(counts)
+    bound = list(unpack(matcher.outlook.value(0, counts)))
     rows, max_gap = [], 0
     for rnd in range(1, ROUNDS + 1):
         for court, (p1, p2) in enumerate(matcher.next_round(), 1):
@@ -53,18 +85,16 @@ def simulate_day(job):
                 "diff": d, "balanced": 1 - v, "counted": 1 - u, "cause": ""})
         played = matcher.played.values()
         max_gap = max(max_gap, max(played) - min(played))
-    for start in range(1, ROUNDS + 1, 2):
-        assign_causes([r for r in rows if r["round"] in (start, start + 1) and r["diff"]],
-                      total % 2 == 1, bound[0])
+    for rnd in range(1, ROUNDS + 1):
+        assign_causes([r for r in rows if r["round"] == rnd])
     actual = [sum(1 - r["balanced"] for r in rows), sum(r["diff"] for r in rows),
               sum(1 - r["counted"] for r in rows)]
-    blocks = ROUNDS // 2
     info = {
-        "day": day, "counts": dict(zip("ABCDE", counts)), "total": total,
+        "day": day, "size": len(players), "courts": len(rows), "counts": dict(zip("ABCDE", counts)), "total": total,
         "violations": actual[0], "diff_sum": actual[1], "uncounted": actual[2],
-        "bound": [x * blocks for x in bound], "at_bound": actual == [x * blocks for x in bound],
+        "bound": bound, "at_bound": actual == bound,
         "balanced": len(rows) - actual[0], "counted": len(rows) - actual[2],
-        "max_gap": max_gap,
+        "max_gap": max_gap, "games": [min(matcher.played.values()), max(matcher.played.values())],
         "partner_max": max(matcher.partner.values()),
         "partner_repeats": sum(n - 1 for n in matcher.partner.values()),
         "opponent_max": max(matcher.opponent.values()),
@@ -77,19 +107,24 @@ def simulate_day(job):
 
 def summarize(rows, days):
     def group(ds):
-        n = len(ds) * len(rows) // len(days)
-        return {"days": len(ds), "courts": n,
+        return {"days": len(ds), "courts": sum(d["courts"] for d in ds),
                 "balanced": sum(d["balanced"] for d in ds), "counted": sum(d["counted"] for d in ds),
                 "violations": sum(d["violations"] for d in ds)}
     return {
         "seed": SEED, "members": MEMBERS, "all": group(days),
-        "even_days": group([d for d in days if d["total"] % 2 == 0]),
-        "odd_days": group([d for d in days if d["total"] % 2]),
+        "actual": ACTUAL, "allocated": allocate(ACTUAL, DAYS),
+        "by_size": {k: {**group([d for d in days if d["size"] == k]),
+                        "partner_repeats": sum(d["partner_repeats"] for d in days if d["size"] == k),
+                        "opponent_repeats": sum(d["opponent_repeats"] for d in days if d["size"] == k),
+                        "games": [min(d["games"][0] for d in days if d["size"] == k),
+                                  max(d["games"][1] for d in days if d["size"] == k)]}
+                    for k in ACTUAL},
         "e_days": group([d for d in days if d["counts"]["E"]]),
         "bound_violations": sum(d["bound"][0] for d in days),
         "bound_uncounted": sum(d["bound"][2] for d in days),
         "days_at_bound": sum(d["at_bound"] for d in days),
         "max_gap": max(d["max_gap"] for d in days),
+        "all_balanced_days": sum(d["violations"] == 0 for d in days),
         "rule1_violations": sum(d["max_gap"] > 1 for d in days),
         "causes": dict(Counter(r["cause"] for r in rows if r["diff"])),
         "diffs": dict(Counter(str(r["diff"]) for r in rows)),
@@ -119,7 +154,7 @@ FIELDS = ["day", "round", "court", "p1", "p2", "p3", "p4", "pattern",
 def main():
     rng = random.Random(SEED)
     members = make_members()
-    jobs = [(day, rng.sample(members, ATTENDANCE)) for day in range(1, DAYS + 1)]
+    jobs = draw_attendance(members, rng)
     with Pool(WORKERS) as pool:
         results = pool.map(simulate_day, jobs, chunksize=1)
     rows = [r for day_rows, _ in results for r in day_rows]

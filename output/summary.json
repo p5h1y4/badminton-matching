@@ -13,80 +13,239 @@
  },
  "all": {
   "days": 100,
-  "courts": 3000,
-  "balanced": 2805,
-  "counted": 2735,
-  "violations": 195
+  "courts": 2880,
+  "balanced": 2719,
+  "counted": 2624,
+  "violations": 161
  },
- "even_days": {
-  "days": 62,
-  "courts": 1860,
-  "balanced": 1855,
-  "counted": 1785,
-  "violations": 5
+ "actual": {
+  "8": 1,
+  "11": 1,
+  "12": 2,
+  "13": 1,
+  "14": 1,
+  "15": 1,
+  "17": 1,
+  "18": 2,
+  "21": 3,
+  "22": 2,
+  "24": 3
  },
- "odd_days": {
-  "days": 38,
-  "courts": 1140,
-  "balanced": 950,
-  "counted": 950,
-  "violations": 190
+ "allocated": {
+  "8": 6,
+  "11": 6,
+  "12": 11,
+  "13": 5,
+  "14": 5,
+  "15": 6,
+  "17": 5,
+  "18": 11,
+  "21": 17,
+  "22": 11,
+  "24": 17
+ },
+ "by_size": {
+  "8": {
+   "days": 6,
+   "courts": 120,
+   "balanced": 100,
+   "counted": 100,
+   "violations": 20,
+   "partner_repeats": 103,
+   "opponent_repeats": 318,
+   "games": [
+    10,
+    10
+   ]
+  },
+  "11": {
+   "days": 6,
+   "courts": 120,
+   "balanced": 117,
+   "counted": 110,
+   "violations": 3,
+   "partner_repeats": 17,
+   "opponent_repeats": 181,
+   "games": [
+    7,
+    8
+   ]
+  },
+  "12": {
+   "days": 11,
+   "courts": 330,
+   "balanced": 270,
+   "counted": 250,
+   "violations": 60,
+   "partner_repeats": 100,
+   "opponent_repeats": 649,
+   "games": [
+    10,
+    10
+   ]
+  },
+  "13": {
+   "days": 5,
+   "courts": 150,
+   "balanced": 130,
+   "counted": 125,
+   "violations": 20,
+   "partner_repeats": 28,
+   "opponent_repeats": 243,
+   "games": [
+    9,
+    10
+   ]
+  },
+  "14": {
+   "days": 5,
+   "courts": 150,
+   "balanced": 132,
+   "counted": 128,
+   "violations": 18,
+   "partner_repeats": 6,
+   "opponent_repeats": 199,
+   "games": [
+    8,
+    9
+   ]
+  },
+  "15": {
+   "days": 6,
+   "courts": 180,
+   "balanced": 176,
+   "counted": 160,
+   "violations": 4,
+   "partner_repeats": 11,
+   "opponent_repeats": 205,
+   "games": [
+    8,
+    8
+   ]
+  },
+  "17": {
+   "days": 5,
+   "courts": 150,
+   "balanced": 149,
+   "counted": 142,
+   "violations": 1,
+   "partner_repeats": 3,
+   "opponent_repeats": 90,
+   "games": [
+    7,
+    8
+   ]
+  },
+  "18": {
+   "days": 11,
+   "courts": 330,
+   "balanced": 330,
+   "counted": 324,
+   "violations": 0,
+   "partner_repeats": 4,
+   "opponent_repeats": 124,
+   "games": [
+    6,
+    7
+   ]
+  },
+  "21": {
+   "days": 17,
+   "courts": 510,
+   "balanced": 510,
+   "counted": 490,
+   "violations": 0,
+   "partner_repeats": 0,
+   "opponent_repeats": 72,
+   "games": [
+    5,
+    6
+   ]
+  },
+  "22": {
+   "days": 11,
+   "courts": 330,
+   "balanced": 330,
+   "counted": 325,
+   "violations": 0,
+   "partner_repeats": 2,
+   "opponent_repeats": 16,
+   "games": [
+    5,
+    6
+   ]
+  },
+  "24": {
+   "days": 17,
+   "courts": 510,
+   "balanced": 475,
+   "counted": 470,
+   "violations": 35,
+   "partner_repeats": 0,
+   "opponent_repeats": 15,
+   "games": [
+    5,
+    5
+   ]
+  }
  },
  "e_days": {
-  "days": 25,
-  "courts": 750,
-  "balanced": 695,
-  "counted": 625,
-  "violations": 55
+  "days": 16,
+  "courts": 470,
+  "balanced": 453,
+  "counted": 358,
+  "violations": 17
  },
- "bound_violations": 195,
- "bound_uncounted": 265,
+ "bound_violations": 161,
+ "bound_uncounted": 256,
  "days_at_bound": 100,
  "max_gap": 1,
+ "all_balanced_days": 72,
  "rule1_violations": 0,
  "causes": {
-  "合計が奇数": 190,
-  "ランク構成": 5
+  "合計が奇数": 151,
+  "ランク構成": 10
  },
  "diffs": {
-  "0": 2805,
-  "1": 190,
-  "2": 5
+  "0": 2719,
+  "1": 151,
+  "2": 10
  },
  "patterns_counted": {
-  "AA-AA": 607,
-  "AC-BB": 467,
-  "AC-AC": 414,
-  "AB-AB": 410,
-  "AD-BC": 288,
-  "BC-BC": 166,
-  "BB-BB": 124,
-  "CC-CC": 102,
-  "BD-CC": 83,
-  "AD-AD": 28,
-  "BD-BD": 23,
-  "CD-CD": 20,
-  "DD-DD": 3
+  "AB-AB": 483,
+  "AA-AA": 475,
+  "AC-AC": 465,
+  "AC-BB": 421,
+  "AD-BC": 300,
+  "BC-BC": 156,
+  "BB-BB": 87,
+  "CC-CC": 84,
+  "BD-CC": 79,
+  "AD-AD": 42,
+  "BD-BD": 22,
+  "CD-CD": 10
  },
- "balanced_with_e": 70,
- "partner_slots": 6000,
- "opponent_slots": 12000,
- "partner_repeats": 0,
- "opponent_repeats": 91,
- "e_opponent_repeats": 12,
- "partner_max": 1,
- "opponent_max": 5,
+ "balanced_with_e": 95,
+ "partner_slots": 5760,
+ "opponent_slots": 11520,
+ "partner_repeats": 274,
+ "opponent_repeats": 2112,
+ "e_opponent_repeats": 11,
+ "partner_max": 5,
+ "opponent_max": 10,
  "daily": [
   {
    "day": 1,
+   "size": 15,
+   "courts": 30,
    "counts": {
-    "A": 9,
-    "B": 6,
-    "C": 9,
-    "D": 0,
+    "A": 8,
+    "B": 3,
+    "C": 3,
+    "D": 1,
     "E": 0
    },
-   "total": 72,
+   "total": 48,
    "violations": 0,
    "diff_sum": 0,
    "uncounted": 0,
@@ -99,62 +258,112 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
+   "games": [
+    8,
+    8
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 3,
+   "opponent_repeats": 34,
    "e_opponent_repeats": 0
   },
   {
    "day": 2,
+   "size": 11,
+   "courts": 20,
    "counts": {
-    "A": 8,
-    "B": 8,
-    "C": 5,
-    "D": 2,
-    "E": 1
+    "A": 2,
+    "B": 6,
+    "C": 3,
+    "D": 0,
+    "E": 0
    },
-   "total": 68,
+   "total": 32,
    "violations": 0,
    "diff_sum": 0,
-   "uncounted": 5,
+   "uncounted": 0,
    "bound": [
     0,
     0,
-    5
+    0
    ],
    "at_bound": true,
-   "balanced": 30,
-   "counted": 25,
+   "balanced": 20,
+   "counted": 20,
    "max_gap": 1,
+   "games": [
+    7,
+    8
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 2,
+   "opponent_max": 4,
+   "opponent_repeats": 32,
    "e_opponent_repeats": 0
   },
   {
    "day": 3,
+   "size": 22,
+   "courts": 30,
    "counts": {
-    "A": 5,
-    "B": 12,
-    "C": 6,
-    "D": 0,
-    "E": 1
+    "A": 11,
+    "B": 8,
+    "C": 2,
+    "D": 1,
+    "E": 0
    },
-   "total": 68,
+   "total": 73,
    "violations": 0,
    "diff_sum": 0,
-   "uncounted": 5,
+   "uncounted": 0,
    "bound": [
     0,
     0,
-    5
+    0
    ],
    "at_bound": true,
    "balanced": 30,
-   "counted": 25,
+   "counted": 30,
    "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 3,
+   "opponent_repeats": 3,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 4,
+   "size": 21,
+   "courts": 30,
+   "counts": {
+    "A": 8,
+    "B": 4,
+    "C": 7,
+    "D": 2,
+    "E": 0
+   },
+   "total": 60,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
@@ -162,155 +371,51 @@
    "e_opponent_repeats": 0
   },
   {
-   "day": 4,
-   "counts": {
-    "A": 9,
-    "B": 4,
-    "C": 7,
-    "D": 3,
-    "E": 1
-   },
-   "total": 65,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
    "day": 5,
+   "size": 8,
+   "courts": 20,
    "counts": {
-    "A": 9,
-    "B": 7,
-    "C": 6,
-    "D": 2,
-    "E": 0
-   },
-   "total": 71,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 6,
-   "counts": {
-    "A": 7,
-    "B": 10,
-    "C": 5,
-    "D": 2,
-    "E": 0
-   },
-   "total": 70,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 2,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 7,
-   "counts": {
-    "A": 12,
-    "B": 6,
-    "C": 5,
-    "D": 1,
-    "E": 0
-   },
-   "total": 77,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 8,
-   "counts": {
-    "A": 9,
-    "B": 5,
-    "C": 6,
-    "D": 4,
-    "E": 0
-   },
-   "total": 67,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 9,
-   "counts": {
-    "A": 9,
-    "B": 11,
+    "A": 3,
+    "B": 1,
     "C": 3,
     "D": 1,
     "E": 0
    },
-   "total": 76,
+   "total": 22,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 20,
+   "counted": 20,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 4,
+   "partner_repeats": 25,
+   "opponent_max": 10,
+   "opponent_repeats": 58,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 6,
+   "size": 17,
+   "courts": 30,
+   "counts": {
+    "A": 7,
+    "B": 6,
+    "C": 2,
+    "D": 2,
+    "E": 0
+   },
+   "total": 52,
    "violations": 0,
    "diff_sum": 0,
    "uncounted": 0,
@@ -323,6 +428,44 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
+   "games": [
+    7,
+    8
+   ],
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 4,
+   "opponent_repeats": 16,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 7,
+   "size": 24,
+   "courts": 30,
+   "counts": {
+    "A": 9,
+    "B": 9,
+    "C": 5,
+    "D": 1,
+    "E": 0
+   },
+   "total": 74,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    5,
+    5
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
@@ -330,15 +473,85 @@
    "e_opponent_repeats": 0
   },
   {
-   "day": 10,
+   "day": 8,
+   "size": 12,
+   "courts": 30,
    "counts": {
-    "A": 9,
-    "B": 5,
-    "C": 8,
+    "A": 3,
+    "B": 3,
+    "C": 4,
     "D": 1,
     "E": 1
    },
-   "total": 68,
+   "total": 30,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 10,
+   "bound": [
+    0,
+    0,
+    10
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 20,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 3,
+   "partner_repeats": 13,
+   "opponent_max": 6,
+   "opponent_repeats": 57,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 9,
+   "size": 11,
+   "courts": 20,
+   "counts": {
+    "A": 6,
+    "B": 2,
+    "C": 3,
+    "D": 0,
+    "E": 0
+   },
+   "total": 36,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 20,
+   "counted": 20,
+   "max_gap": 1,
+   "games": [
+    7,
+    8
+   ],
+   "partner_max": 3,
+   "partner_repeats": 5,
+   "opponent_max": 5,
+   "opponent_repeats": 25,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 10,
+   "size": 21,
+   "courts": 30,
+   "counts": {
+    "A": 9,
+    "B": 5,
+    "C": 5,
+    "D": 1,
+    "E": 1
+   },
+   "total": 62,
    "violations": 0,
    "diff_sum": 0,
    "uncounted": 5,
@@ -351,42 +564,20 @@
    "balanced": 30,
    "counted": 25,
    "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 3,
    "e_opponent_repeats": 0
   },
   {
    "day": 11,
-   "counts": {
-    "A": 9,
-    "B": 5,
-    "C": 8,
-    "D": 1,
-    "E": 1
-   },
-   "total": 68,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 5,
-   "bound": [
-    0,
-    0,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 12,
+   "size": 24,
+   "courts": 30,
    "counts": {
     "A": 12,
     "B": 9,
@@ -407,6 +598,44 @@
    "balanced": 25,
    "counted": 25,
    "max_gap": 1,
+   "games": [
+    5,
+    5
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 1,
+   "opponent_repeats": 0,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 12,
+   "size": 22,
+   "courts": 30,
+   "counts": {
+    "A": 8,
+    "B": 3,
+    "C": 9,
+    "D": 2,
+    "E": 0
+   },
+   "total": 61,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 1,
@@ -415,62 +644,76 @@
   },
   {
    "day": 13,
+   "size": 12,
+   "courts": 30,
    "counts": {
-    "A": 9,
-    "B": 4,
-    "C": 9,
+    "A": 7,
+    "B": 1,
+    "C": 2,
     "D": 2,
     "E": 0
    },
-   "total": 68,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
+   "total": 37,
+   "violations": 10,
+   "diff_sum": 10,
+   "uncounted": 10,
    "bound": [
-    0,
-    0,
-    0
+    10,
+    10,
+    10
    ],
    "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "balanced": 20,
+   "counted": 20,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 3,
+   "partner_repeats": 8,
+   "opponent_max": 6,
+   "opponent_repeats": 57,
    "e_opponent_repeats": 0
   },
   {
    "day": 14,
+   "size": 12,
+   "courts": 30,
    "counts": {
-    "A": 13,
-    "B": 4,
-    "C": 5,
-    "D": 2,
+    "A": 6,
+    "B": 3,
+    "C": 3,
+    "D": 0,
     "E": 0
    },
-   "total": 76,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
+   "total": 39,
+   "violations": 10,
+   "diff_sum": 10,
+   "uncounted": 10,
    "bound": [
-    0,
-    0,
-    0
+    10,
+    10,
+    10
    ],
    "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
+   "balanced": 20,
+   "counted": 20,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 2,
+   "partner_repeats": 6,
+   "opponent_max": 4,
+   "opponent_repeats": 57,
    "e_opponent_repeats": 0
   },
   {
    "day": 15,
+   "size": 24,
+   "courts": 30,
    "counts": {
     "A": 12,
     "B": 5,
@@ -491,6 +734,10 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
+   "games": [
+    5,
+    5
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
@@ -499,42 +746,50 @@
   },
   {
    "day": 16,
+   "size": 12,
+   "courts": 30,
    "counts": {
-    "A": 8,
-    "B": 10,
+    "A": 3,
+    "B": 5,
     "C": 2,
-    "D": 4,
+    "D": 2,
     "E": 0
    },
-   "total": 70,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
+   "total": 33,
+   "violations": 10,
+   "diff_sum": 10,
+   "uncounted": 10,
    "bound": [
-    0,
-    0,
-    0
+    10,
+    10,
+    10
    ],
    "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 3,
+   "balanced": 20,
+   "counted": 20,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 2,
+   "partner_repeats": 4,
+   "opponent_max": 5,
+   "opponent_repeats": 60,
    "e_opponent_repeats": 0
   },
   {
    "day": 17,
+   "size": 18,
+   "courts": 30,
    "counts": {
-    "A": 12,
-    "B": 4,
-    "C": 8,
-    "D": 0,
+    "A": 8,
+    "B": 7,
+    "C": 1,
+    "D": 2,
     "E": 0
    },
-   "total": 76,
+   "total": 57,
    "violations": 0,
    "diff_sum": 0,
    "uncounted": 0,
@@ -547,34 +802,44 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
+   "games": [
+    6,
+    7
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 5,
+   "opponent_repeats": 12,
    "e_opponent_repeats": 0
   },
   {
    "day": 18,
+   "size": 24,
+   "courts": 30,
    "counts": {
     "A": 11,
-    "B": 7,
-    "C": 5,
-    "D": 1,
+    "B": 5,
+    "C": 8,
+    "D": 0,
     "E": 0
    },
-   "total": 76,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
+   "total": 75,
+   "violations": 5,
+   "diff_sum": 5,
+   "uncounted": 5,
    "bound": [
-    0,
-    0,
-    0
+    5,
+    5,
+    5
    ],
    "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
+   "balanced": 25,
+   "counted": 25,
    "max_gap": 1,
+   "games": [
+    5,
+    5
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 1,
@@ -583,14 +848,16 @@
   },
   {
    "day": 19,
+   "size": 24,
+   "courts": 30,
    "counts": {
-    "A": 8,
-    "B": 6,
-    "C": 10,
-    "D": 0,
+    "A": 12,
+    "B": 7,
+    "C": 4,
+    "D": 1,
     "E": 0
    },
-   "total": 70,
+   "total": 78,
    "violations": 0,
    "diff_sum": 0,
    "uncounted": 0,
@@ -603,42 +870,122 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
+   "games": [
+    5,
+    5
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 3,
    "e_opponent_repeats": 0
   },
   {
    "day": 20,
+   "size": 18,
+   "courts": 30,
    "counts": {
-    "A": 8,
-    "B": 8,
-    "C": 5,
-    "D": 2,
-    "E": 1
+    "A": 7,
+    "B": 2,
+    "C": 9,
+    "D": 0,
+    "E": 0
    },
-   "total": 68,
+   "total": 52,
    "violations": 0,
    "diff_sum": 0,
-   "uncounted": 5,
+   "uncounted": 0,
    "bound": [
     0,
     0,
-    5
+    0
    ],
    "at_bound": true,
    "balanced": 30,
-   "counted": 25,
+   "counted": 30,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 2,
+   "games": [
+    6,
+    7
+   ],
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 4,
+   "opponent_repeats": 15,
    "e_opponent_repeats": 0
   },
   {
    "day": 21,
+   "size": 8,
+   "courts": 20,
+   "counts": {
+    "A": 4,
+    "B": 2,
+    "C": 1,
+    "D": 1,
+    "E": 0
+   },
+   "total": 25,
+   "violations": 10,
+   "diff_sum": 10,
+   "uncounted": 10,
+   "bound": [
+    10,
+    10,
+    10
+   ],
+   "at_bound": true,
+   "balanced": 10,
+   "counted": 10,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 3,
+   "partner_repeats": 14,
+   "opponent_max": 10,
+   "opponent_repeats": 52,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 22,
+   "size": 18,
+   "courts": 30,
+   "counts": {
+    "A": 5,
+    "B": 7,
+    "C": 4,
+    "D": 1,
+    "E": 1
+   },
+   "total": 50,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 6,
+   "bound": [
+    0,
+    0,
+    6
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 24,
+   "max_gap": 1,
+   "games": [
+    6,
+    7
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 3,
+   "opponent_repeats": 11,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 23,
+   "size": 24,
+   "courts": 30,
    "counts": {
     "A": 12,
     "B": 5,
@@ -659,62 +1006,10 @@
    "balanced": 25,
    "counted": 25,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 22,
-   "counts": {
-    "A": 10,
-    "B": 4,
-    "C": 10,
-    "D": 0,
-    "E": 0
-   },
-   "total": 72,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 23,
-   "counts": {
-    "A": 12,
-    "B": 5,
-    "C": 7,
-    "D": 0,
-    "E": 0
-   },
-   "total": 77,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
+   "games": [
     5,
     5
    ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 1,
@@ -723,42 +1018,50 @@
   },
   {
    "day": 24,
+   "size": 8,
+   "courts": 20,
    "counts": {
-    "A": 11,
-    "B": 5,
-    "C": 6,
-    "D": 1,
-    "E": 1
+    "A": 2,
+    "B": 2,
+    "C": 4,
+    "D": 0,
+    "E": 0
    },
-   "total": 72,
+   "total": 22,
    "violations": 0,
    "diff_sum": 0,
-   "uncounted": 5,
+   "uncounted": 0,
    "bound": [
     0,
     0,
-    5
+    0
    ],
    "at_bound": true,
-   "balanced": 30,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 2,
+   "balanced": 20,
+   "counted": 20,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 2,
+   "partner_repeats": 18,
+   "opponent_max": 10,
+   "opponent_repeats": 52,
    "e_opponent_repeats": 0
   },
   {
    "day": 25,
+   "size": 13,
+   "courts": 30,
    "counts": {
-    "A": 11,
-    "B": 7,
-    "C": 5,
-    "D": 1,
+    "A": 7,
+    "B": 2,
+    "C": 4,
+    "D": 0,
     "E": 0
    },
-   "total": 76,
+   "total": 42,
    "violations": 0,
    "diff_sum": 0,
    "uncounted": 0,
@@ -771,46 +1074,92 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
+   "games": [
+    9,
+    10
+   ],
+   "partner_max": 3,
+   "partner_repeats": 2,
+   "opponent_max": 7,
+   "opponent_repeats": 50,
    "e_opponent_repeats": 0
   },
   {
    "day": 26,
+   "size": 17,
+   "courts": 30,
    "counts": {
-    "A": 5,
-    "B": 14,
-    "C": 4,
-    "D": 1,
+    "A": 8,
+    "B": 3,
+    "C": 6,
+    "D": 0,
     "E": 0
    },
-   "total": 71,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
+   "total": 53,
+   "violations": 1,
+   "diff_sum": 1,
+   "uncounted": 1,
    "bound": [
-    5,
-    5,
-    5
+    1,
+    1,
+    1
    ],
    "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
+   "balanced": 29,
+   "counted": 29,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "games": [
+    7,
+    8
+   ],
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 2,
+   "opponent_repeats": 18,
    "e_opponent_repeats": 0
   },
   {
    "day": 27,
+   "size": 21,
+   "courts": 30,
    "counts": {
-    "A": 10,
-    "B": 8,
-    "C": 6,
+    "A": 9,
+    "B": 5,
+    "C": 5,
+    "D": 1,
+    "E": 1
+   },
+   "total": 62,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 5,
+   "bound": [
+    0,
+    0,
+    5
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 25,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 3,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 28,
+   "size": 24,
+   "courts": 30,
+   "counts": {
+    "A": 11,
+    "B": 6,
+    "C": 7,
     "D": 0,
     "E": 0
    },
@@ -827,34 +1176,10 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 28,
-   "counts": {
-    "A": 7,
-    "B": 8,
-    "C": 6,
-    "D": 3,
-    "E": 0
-   },
-   "total": 67,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
+   "games": [
     5,
     5
    ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 1,
@@ -863,14 +1188,16 @@
   },
   {
    "day": 29,
+   "size": 21,
+   "courts": 30,
    "counts": {
-    "A": 10,
-    "B": 7,
-    "C": 6,
+    "A": 7,
+    "B": 9,
+    "C": 4,
     "D": 1,
     "E": 0
    },
-   "total": 74,
+   "total": 64,
    "violations": 0,
    "diff_sum": 0,
    "uncounted": 0,
@@ -883,6 +1210,112 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 1,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 30,
+   "size": 18,
+   "courts": 30,
+   "counts": {
+    "A": 5,
+    "B": 9,
+    "C": 3,
+    "D": 1,
+    "E": 0
+   },
+   "total": 54,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    6,
+    7
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 3,
+   "opponent_repeats": 8,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 31,
+   "size": 21,
+   "courts": 30,
+   "counts": {
+    "A": 10,
+    "B": 6,
+    "C": 5,
+    "D": 0,
+    "E": 0
+   },
+   "total": 68,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 1,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 32,
+   "size": 24,
+   "courts": 30,
+   "counts": {
+    "A": 7,
+    "B": 9,
+    "C": 5,
+    "D": 3,
+    "E": 0
+   },
+   "total": 68,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    5,
+    5
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 1,
@@ -890,35 +1323,111 @@
    "e_opponent_repeats": 0
   },
   {
-   "day": 30,
+   "day": 33,
+   "size": 22,
+   "courts": 30,
    "counts": {
-    "A": 10,
-    "B": 4,
+    "A": 9,
+    "B": 6,
     "C": 6,
-    "D": 2,
-    "E": 2
+    "D": 1,
+    "E": 0
    },
-   "total": 66,
+   "total": 67,
    "violations": 0,
    "diff_sum": 0,
-   "uncounted": 5,
+   "uncounted": 0,
    "bound": [
     0,
     0,
-    5
+    0
    ],
    "at_bound": true,
    "balanced": 30,
-   "counted": 25,
+   "counted": 30,
    "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 5,
-   "opponent_repeats": 5,
-   "e_opponent_repeats": 4
+   "opponent_max": 1,
+   "opponent_repeats": 0,
+   "e_opponent_repeats": 0
   },
   {
-   "day": 31,
+   "day": 34,
+   "size": 12,
+   "courts": 30,
+   "counts": {
+    "A": 4,
+    "B": 2,
+    "C": 5,
+    "D": 1,
+    "E": 0
+   },
+   "total": 33,
+   "violations": 10,
+   "diff_sum": 10,
+   "uncounted": 10,
+   "bound": [
+    10,
+    10,
+    10
+   ],
+   "at_bound": true,
+   "balanced": 20,
+   "counted": 20,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 2,
+   "partner_repeats": 6,
+   "opponent_max": 4,
+   "opponent_repeats": 57,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 35,
+   "size": 15,
+   "courts": 30,
+   "counts": {
+    "A": 7,
+    "B": 3,
+    "C": 2,
+    "D": 1,
+    "E": 2
+   },
+   "total": 42,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 8,
+   "bound": [
+    0,
+    0,
+    8
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 22,
+   "max_gap": 1,
+   "games": [
+    8,
+    8
+   ],
+   "partner_max": 2,
+   "partner_repeats": 6,
+   "opponent_max": 8,
+   "opponent_repeats": 44,
+   "e_opponent_repeats": 7
+  },
+  {
+   "day": 36,
+   "size": 24,
+   "courts": 30,
    "counts": {
     "A": 8,
     "B": 7,
@@ -939,6 +1448,10 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
+   "games": [
+    5,
+    5
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 1,
@@ -946,7 +1459,9 @@
    "e_opponent_repeats": 0
   },
   {
-   "day": 32,
+   "day": 37,
+   "size": 24,
+   "courts": 30,
    "counts": {
     "A": 11,
     "B": 8,
@@ -967,6 +1482,10 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
+   "games": [
+    5,
+    5
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 1,
@@ -974,7 +1493,9 @@
    "e_opponent_repeats": 0
   },
   {
-   "day": 33,
+   "day": 38,
+   "size": 24,
+   "courts": 30,
    "counts": {
     "A": 6,
     "B": 7,
@@ -995,146 +1516,10 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 34,
-   "counts": {
-    "A": 9,
-    "B": 6,
-    "C": 8,
-    "D": 1,
-    "E": 0
-   },
-   "total": 71,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
+   "games": [
     5,
     5
    ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 35,
-   "counts": {
-    "A": 14,
-    "B": 2,
-    "C": 5,
-    "D": 2,
-    "E": 1
-   },
-   "total": 74,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 5,
-   "bound": [
-    0,
-    0,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 3,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 36,
-   "counts": {
-    "A": 10,
-    "B": 6,
-    "C": 6,
-    "D": 2,
-    "E": 0
-   },
-   "total": 72,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 37,
-   "counts": {
-    "A": 12,
-    "B": 7,
-    "C": 3,
-    "D": 1,
-    "E": 1
-   },
-   "total": 76,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 5,
-   "bound": [
-    0,
-    0,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 3,
-   "opponent_repeats": 4,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 38,
-   "counts": {
-    "A": 9,
-    "B": 7,
-    "C": 5,
-    "D": 2,
-    "E": 1
-   },
-   "total": 69,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 1,
@@ -1143,14 +1528,16 @@
   },
   {
    "day": 39,
+   "size": 18,
+   "courts": 30,
    "counts": {
-    "A": 11,
-    "B": 8,
+    "A": 9,
+    "B": 3,
     "C": 5,
-    "D": 0,
+    "D": 1,
     "E": 0
    },
-   "total": 78,
+   "total": 56,
    "violations": 0,
    "diff_sum": 0,
    "uncounted": 0,
@@ -1163,78 +1550,96 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
+   "games": [
+    6,
+    7
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 16,
    "e_opponent_repeats": 0
   },
   {
    "day": 40,
+   "size": 11,
+   "courts": 20,
    "counts": {
-    "A": 7,
-    "B": 7,
-    "C": 7,
-    "D": 3,
+    "A": 2,
+    "B": 3,
+    "C": 6,
+    "D": 0,
     "E": 0
    },
-   "total": 66,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
+   "total": 29,
+   "violations": 1,
+   "diff_sum": 1,
+   "uncounted": 1,
    "bound": [
-    0,
-    0,
-    0
+    1,
+    1,
+    1
    ],
    "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
+   "balanced": 19,
+   "counted": 19,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "games": [
+    7,
+    8
+   ],
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 5,
+   "opponent_repeats": 31,
    "e_opponent_repeats": 0
   },
   {
    "day": 41,
+   "size": 14,
+   "courts": 30,
    "counts": {
-    "A": 12,
-    "B": 5,
-    "C": 7,
-    "D": 0,
-    "E": 0
+    "A": 10,
+    "B": 0,
+    "C": 2,
+    "D": 1,
+    "E": 1
    },
-   "total": 77,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
+   "total": 45,
+   "violations": 8,
+   "diff_sum": 8,
+   "uncounted": 8,
    "bound": [
-    5,
-    5,
-    5
+    8,
+    8,
+    8
    ],
    "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
+   "balanced": 22,
+   "counted": 22,
    "max_gap": 1,
+   "games": [
+    8,
+    9
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 8,
+   "opponent_repeats": 41,
    "e_opponent_repeats": 0
   },
   {
    "day": 42,
+   "size": 22,
+   "courts": 30,
    "counts": {
-    "A": 12,
-    "B": 7,
-    "C": 4,
-    "D": 1,
+    "A": 9,
+    "B": 5,
+    "C": 6,
+    "D": 2,
     "E": 0
    },
-   "total": 78,
+   "total": 65,
    "violations": 0,
    "diff_sum": 0,
    "uncounted": 0,
@@ -1247,106 +1652,96 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 2,
+   "opponent_max": 1,
+   "opponent_repeats": 0,
    "e_opponent_repeats": 0
   },
   {
    "day": 43,
+   "size": 15,
+   "courts": 30,
    "counts": {
-    "A": 11,
-    "B": 9,
-    "C": 4,
-    "D": 0,
-    "E": 0
+    "A": 6,
+    "B": 5,
+    "C": 2,
+    "D": 1,
+    "E": 1
    },
-   "total": 79,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
+   "total": 44,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 8,
    "bound": [
-    5,
-    5,
-    5
+    0,
+    0,
+    8
    ],
    "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
+   "balanced": 30,
+   "counted": 22,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "games": [
+    8,
+    8
+   ],
+   "partner_max": 2,
+   "partner_repeats": 3,
+   "opponent_max": 6,
+   "opponent_repeats": 27,
    "e_opponent_repeats": 0
   },
   {
    "day": 44,
+   "size": 13,
+   "courts": 30,
    "counts": {
-    "A": 9,
-    "B": 8,
-    "C": 7,
-    "D": 0,
+    "A": 7,
+    "B": 4,
+    "C": 1,
+    "D": 1,
     "E": 0
    },
-   "total": 74,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
+   "total": 43,
+   "violations": 5,
+   "diff_sum": 5,
+   "uncounted": 5,
    "bound": [
-    0,
-    0,
-    0
+    5,
+    5,
+    5
    ],
    "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
+   "balanced": 25,
+   "counted": 25,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "games": [
+    9,
+    10
+   ],
+   "partner_max": 2,
+   "partner_repeats": 3,
+   "opponent_max": 7,
+   "opponent_repeats": 49,
    "e_opponent_repeats": 0
   },
   {
    "day": 45,
+   "size": 8,
+   "courts": 20,
    "counts": {
-    "A": 13,
-    "B": 3,
-    "C": 4,
-    "D": 2,
-    "E": 2
-   },
-   "total": 71,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 5,
-   "opponent_repeats": 4,
-   "e_opponent_repeats": 4
-  },
-  {
-   "day": 46,
-   "counts": {
-    "A": 14,
-    "B": 3,
-    "C": 6,
-    "D": 1,
+    "A": 4,
+    "B": 2,
+    "C": 2,
+    "D": 0,
     "E": 0
    },
-   "total": 78,
+   "total": 26,
    "violations": 0,
    "diff_sum": 0,
    "uncounted": 0,
@@ -1356,53 +1751,65 @@
     0
    ],
    "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
+   "balanced": 20,
+   "counted": 20,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 2,
+   "partner_repeats": 18,
+   "opponent_max": 10,
+   "opponent_repeats": 52,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 46,
+   "size": 13,
+   "courts": 30,
+   "counts": {
+    "A": 4,
+    "B": 5,
+    "C": 3,
+    "D": 0,
+    "E": 1
+   },
+   "total": 37,
+   "violations": 5,
+   "diff_sum": 5,
+   "uncounted": 10,
+   "bound": [
+    5,
+    5,
+    10
+   ],
+   "at_bound": true,
+   "balanced": 25,
+   "counted": 20,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
+   "games": [
+    9,
+    10
+   ],
+   "partner_max": 2,
+   "partner_repeats": 10,
+   "opponent_max": 5,
+   "opponent_repeats": 51,
    "e_opponent_repeats": 0
   },
   {
    "day": 47,
+   "size": 21,
+   "courts": 30,
    "counts": {
-    "A": 9,
-    "B": 7,
-    "C": 8,
-    "D": 0,
+    "A": 11,
+    "B": 3,
+    "C": 5,
+    "D": 2,
     "E": 0
    },
-   "total": 73,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 48,
-   "counts": {
-    "A": 12,
-    "B": 5,
-    "C": 6,
-    "D": 1,
-    "E": 0
-   },
-   "total": 76,
+   "total": 65,
    "violations": 0,
    "diff_sum": 0,
    "uncounted": 0,
@@ -1415,6 +1822,44 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 5,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 48,
+   "size": 21,
+   "courts": 30,
+   "counts": {
+    "A": 7,
+    "B": 9,
+    "C": 5,
+    "D": 0,
+    "E": 0
+   },
+   "total": 65,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
@@ -1423,67 +1868,47 @@
   },
   {
    "day": 49,
+   "size": 13,
+   "courts": 30,
    "counts": {
-    "A": 7,
-    "B": 8,
-    "C": 4,
-    "D": 5,
+    "A": 3,
+    "B": 4,
+    "C": 3,
+    "D": 3,
     "E": 0
    },
-   "total": 65,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
+   "total": 33,
+   "violations": 3,
+   "diff_sum": 3,
+   "uncounted": 3,
    "bound": [
-    5,
-    5,
-    5
+    3,
+    3,
+    3
    ],
    "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
+   "balanced": 27,
+   "counted": 27,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "games": [
+    9,
+    10
+   ],
+   "partner_max": 2,
+   "partner_repeats": 5,
+   "opponent_max": 4,
+   "opponent_repeats": 48,
    "e_opponent_repeats": 0
   },
   {
    "day": 50,
-   "counts": {
-    "A": 13,
-    "B": 3,
-    "C": 6,
-    "D": 2,
-    "E": 0
-   },
-   "total": 75,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 51,
+   "size": 24,
+   "courts": 30,
    "counts": {
     "A": 11,
-    "B": 6,
-    "C": 6,
-    "D": 1,
+    "B": 5,
+    "C": 8,
+    "D": 0,
     "E": 0
    },
    "total": 75,
@@ -1499,6 +1924,10 @@
    "balanced": 25,
    "counted": 25,
    "max_gap": 1,
+   "games": [
+    5,
+    5
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 1,
@@ -1506,12 +1935,796 @@
    "e_opponent_repeats": 0
   },
   {
-   "day": 52,
+   "day": 51,
+   "size": 24,
+   "courts": 30,
    "counts": {
-    "A": 11,
-    "B": 8,
+    "A": 14,
+    "B": 6,
+    "C": 3,
+    "D": 1,
+    "E": 0
+   },
+   "total": 81,
+   "violations": 5,
+   "diff_sum": 5,
+   "uncounted": 5,
+   "bound": [
+    5,
+    5,
+    5
+   ],
+   "at_bound": true,
+   "balanced": 25,
+   "counted": 25,
+   "max_gap": 1,
+   "games": [
+    5,
+    5
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 2,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 52,
+   "size": 12,
+   "courts": 30,
+   "counts": {
+    "A": 5,
+    "B": 4,
+    "C": 3,
+    "D": 0,
+    "E": 0
+   },
+   "total": 38,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 2,
+   "partner_repeats": 13,
+   "opponent_max": 4,
+   "opponent_repeats": 55,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 53,
+   "size": 22,
+   "courts": 30,
+   "counts": {
+    "A": 8,
+    "B": 9,
     "C": 5,
     "D": 0,
+    "E": 0
+   },
+   "total": 69,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 1,
+   "opponent_repeats": 0,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 54,
+   "size": 18,
+   "courts": 30,
+   "counts": {
+    "A": 8,
+    "B": 5,
+    "C": 5,
+    "D": 0,
+    "E": 0
+   },
+   "total": 57,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    6,
+    7
+   ],
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 2,
+   "opponent_repeats": 12,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 55,
+   "size": 21,
+   "courts": 30,
+   "counts": {
+    "A": 12,
+    "B": 2,
+    "C": 4,
+    "D": 1,
+    "E": 2
+   },
+   "total": 63,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 5,
+   "bound": [
+    0,
+    0,
+    5
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 25,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 5,
+   "opponent_repeats": 13,
+   "e_opponent_repeats": 4
+  },
+  {
+   "day": 56,
+   "size": 17,
+   "courts": 30,
+   "counts": {
+    "A": 10,
+    "B": 3,
+    "C": 3,
+    "D": 1,
+    "E": 0
+   },
+   "total": 56,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    7,
+    8
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 3,
+   "opponent_repeats": 21,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 57,
+   "size": 24,
+   "courts": 30,
+   "counts": {
+    "A": 9,
+    "B": 4,
+    "C": 10,
+    "D": 1,
+    "E": 0
+   },
+   "total": 69,
+   "violations": 5,
+   "diff_sum": 5,
+   "uncounted": 5,
+   "bound": [
+    5,
+    5,
+    5
+   ],
+   "at_bound": true,
+   "balanced": 25,
+   "counted": 25,
+   "max_gap": 1,
+   "games": [
+    5,
+    5
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 1,
+   "opponent_repeats": 0,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 58,
+   "size": 21,
+   "courts": 30,
+   "counts": {
+    "A": 10,
+    "B": 7,
+    "C": 3,
+    "D": 1,
+    "E": 0
+   },
+   "total": 68,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 3,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 59,
+   "size": 14,
+   "courts": 30,
+   "counts": {
+    "A": 7,
+    "B": 3,
+    "C": 4,
+    "D": 0,
+    "E": 0
+   },
+   "total": 45,
+   "violations": 4,
+   "diff_sum": 4,
+   "uncounted": 4,
+   "bound": [
+    4,
+    4,
+    4
+   ],
+   "at_bound": true,
+   "balanced": 26,
+   "counted": 26,
+   "max_gap": 1,
+   "games": [
+    8,
+    9
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 3,
+   "opponent_repeats": 40,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 60,
+   "size": 21,
+   "courts": 30,
+   "counts": {
+    "A": 6,
+    "B": 7,
+    "C": 4,
+    "D": 4,
+    "E": 0
+   },
+   "total": 57,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 2,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 61,
+   "size": 12,
+   "courts": 30,
+   "counts": {
+    "A": 7,
+    "B": 1,
+    "C": 3,
+    "D": 1,
+    "E": 0
+   },
+   "total": 38,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 4,
+   "partner_repeats": 12,
+   "opponent_max": 10,
+   "opponent_repeats": 65,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 62,
+   "size": 15,
+   "courts": 30,
+   "counts": {
+    "A": 7,
+    "B": 2,
+    "C": 4,
+    "D": 2,
+    "E": 0
+   },
+   "total": 44,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    8,
+    8
+   ],
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 4,
+   "opponent_repeats": 34,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 63,
+   "size": 15,
+   "courts": 30,
+   "counts": {
+    "A": 7,
+    "B": 3,
+    "C": 4,
+    "D": 1,
+    "E": 0
+   },
+   "total": 46,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    8,
+    8
+   ],
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 3,
+   "opponent_repeats": 32,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 64,
+   "size": 11,
+   "courts": 20,
+   "counts": {
+    "A": 5,
+    "B": 3,
+    "C": 3,
+    "D": 0,
+    "E": 0
+   },
+   "total": 35,
+   "violations": 1,
+   "diff_sum": 1,
+   "uncounted": 1,
+   "bound": [
+    1,
+    1,
+    1
+   ],
+   "at_bound": true,
+   "balanced": 19,
+   "counted": 19,
+   "max_gap": 1,
+   "games": [
+    7,
+    8
+   ],
+   "partner_max": 2,
+   "partner_repeats": 3,
+   "opponent_max": 3,
+   "opponent_repeats": 27,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 65,
+   "size": 17,
+   "courts": 30,
+   "counts": {
+    "A": 8,
+    "B": 7,
+    "C": 2,
+    "D": 0,
+    "E": 0
+   },
+   "total": 57,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    7,
+    8
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 3,
+   "opponent_repeats": 13,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 66,
+   "size": 11,
+   "courts": 20,
+   "counts": {
+    "A": 6,
+    "B": 1,
+    "C": 2,
+    "D": 1,
+    "E": 1
+   },
+   "total": 32,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 7,
+   "bound": [
+    0,
+    0,
+    7
+   ],
+   "at_bound": true,
+   "balanced": 20,
+   "counted": 13,
+   "max_gap": 1,
+   "games": [
+    7,
+    8
+   ],
+   "partner_max": 4,
+   "partner_repeats": 4,
+   "opponent_max": 5,
+   "opponent_repeats": 36,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 67,
+   "size": 24,
+   "courts": 30,
+   "counts": {
+    "A": 8,
+    "B": 6,
+    "C": 7,
+    "D": 3,
+    "E": 0
+   },
+   "total": 67,
+   "violations": 5,
+   "diff_sum": 5,
+   "uncounted": 5,
+   "bound": [
+    5,
+    5,
+    5
+   ],
+   "at_bound": true,
+   "balanced": 25,
+   "counted": 25,
+   "max_gap": 1,
+   "games": [
+    5,
+    5
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 1,
+   "opponent_repeats": 0,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 68,
+   "size": 18,
+   "courts": 30,
+   "counts": {
+    "A": 8,
+    "B": 5,
+    "C": 4,
+    "D": 1,
+    "E": 0
+   },
+   "total": 56,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    6,
+    7
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 11,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 69,
+   "size": 18,
+   "courts": 30,
+   "counts": {
+    "A": 6,
+    "B": 3,
+    "C": 7,
+    "D": 2,
+    "E": 0
+   },
+   "total": 49,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    6,
+    7
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 11,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 70,
+   "size": 18,
+   "courts": 30,
+   "counts": {
+    "A": 3,
+    "B": 9,
+    "C": 5,
+    "D": 1,
+    "E": 0
+   },
+   "total": 50,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    6,
+    7
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 3,
+   "opponent_repeats": 8,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 71,
+   "size": 14,
+   "courts": 30,
+   "counts": {
+    "A": 7,
+    "B": 5,
+    "C": 2,
+    "D": 0,
+    "E": 0
+   },
+   "total": 47,
+   "violations": 2,
+   "diff_sum": 2,
+   "uncounted": 2,
+   "bound": [
+    2,
+    2,
+    2
+   ],
+   "at_bound": true,
+   "balanced": 28,
+   "counted": 28,
+   "max_gap": 1,
+   "games": [
+    8,
+    9
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 4,
+   "opponent_repeats": 38,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 72,
+   "size": 18,
+   "courts": 30,
+   "counts": {
+    "A": 8,
+    "B": 5,
+    "C": 5,
+    "D": 0,
+    "E": 0
+   },
+   "total": 57,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    6,
+    7
+   ],
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 2,
+   "opponent_repeats": 9,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 73,
+   "size": 13,
+   "courts": 30,
+   "counts": {
+    "A": 7,
+    "B": 3,
+    "C": 3,
+    "D": 0,
+    "E": 0
+   },
+   "total": 43,
+   "violations": 7,
+   "diff_sum": 7,
+   "uncounted": 7,
+   "bound": [
+    7,
+    7,
+    7
+   ],
+   "at_bound": true,
+   "balanced": 23,
+   "counted": 23,
+   "max_gap": 1,
+   "games": [
+    9,
+    10
+   ],
+   "partner_max": 2,
+   "partner_repeats": 8,
+   "opponent_max": 4,
+   "opponent_repeats": 45,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 74,
+   "size": 24,
+   "courts": 30,
+   "counts": {
+    "A": 11,
+    "B": 9,
+    "C": 3,
+    "D": 1,
     "E": 0
    },
    "total": 78,
@@ -1527,22 +2740,28 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
+   "games": [
+    5,
+    5
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 2,
    "e_opponent_repeats": 0
   },
   {
-   "day": 53,
+   "day": 75,
+   "size": 24,
+   "courts": 30,
    "counts": {
-    "A": 10,
-    "B": 5,
+    "A": 12,
+    "B": 6,
     "C": 5,
-    "D": 3,
+    "D": 0,
     "E": 1
    },
-   "total": 68,
+   "total": 76,
    "violations": 0,
    "diff_sum": 0,
    "uncounted": 5,
@@ -1555,19 +2774,365 @@
    "balanced": 30,
    "counted": 25,
    "max_gap": 1,
+   "games": [
+    5,
+    5
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 5,
    "e_opponent_repeats": 0
   },
   {
-   "day": 54,
+   "day": 76,
+   "size": 8,
+   "courts": 20,
+   "counts": {
+    "A": 4,
+    "B": 3,
+    "C": 0,
+    "D": 1,
+    "E": 0
+   },
+   "total": 26,
+   "violations": 10,
+   "diff_sum": 20,
+   "uncounted": 10,
+   "bound": [
+    10,
+    20,
+    10
+   ],
+   "at_bound": true,
+   "balanced": 10,
+   "counted": 10,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 2,
+   "partner_repeats": 16,
+   "opponent_max": 4,
+   "opponent_repeats": 52,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 77,
+   "size": 21,
+   "courts": 30,
+   "counts": {
+    "A": 8,
+    "B": 3,
+    "C": 10,
+    "D": 0,
+    "E": 0
+   },
+   "total": 61,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 6,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 78,
+   "size": 12,
+   "courts": 30,
+   "counts": {
+    "A": 4,
+    "B": 4,
+    "C": 3,
+    "D": 0,
+    "E": 1
+   },
+   "total": 34,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 10,
+   "bound": [
+    0,
+    0,
+    10
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 20,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 4,
+   "partner_repeats": 21,
+   "opponent_max": 7,
+   "opponent_repeats": 66,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 79,
+   "size": 15,
+   "courts": 30,
+   "counts": {
+    "A": 8,
+    "B": 2,
+    "C": 4,
+    "D": 1,
+    "E": 0
+   },
+   "total": 47,
+   "violations": 4,
+   "diff_sum": 4,
+   "uncounted": 4,
+   "bound": [
+    4,
+    4,
+    4
+   ],
+   "at_bound": true,
+   "balanced": 26,
+   "counted": 26,
+   "max_gap": 1,
+   "games": [
+    8,
+    8
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 3,
+   "opponent_repeats": 34,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 80,
+   "size": 12,
+   "courts": 30,
+   "counts": {
+    "A": 1,
+    "B": 6,
+    "C": 4,
+    "D": 1,
+    "E": 0
+   },
+   "total": 31,
+   "violations": 10,
+   "diff_sum": 10,
+   "uncounted": 10,
+   "bound": [
+    10,
+    10,
+    10
+   ],
+   "at_bound": true,
+   "balanced": 20,
+   "counted": 20,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 3,
+   "partner_repeats": 6,
+   "opponent_max": 4,
+   "opponent_repeats": 56,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 81,
+   "size": 11,
+   "courts": 20,
+   "counts": {
+    "A": 1,
+    "B": 7,
+    "C": 2,
+    "D": 1,
+    "E": 0
+   },
+   "total": 30,
+   "violations": 1,
+   "diff_sum": 1,
+   "uncounted": 1,
+   "bound": [
+    1,
+    1,
+    1
+   ],
+   "at_bound": true,
+   "balanced": 19,
+   "counted": 19,
+   "max_gap": 1,
+   "games": [
+    7,
+    8
+   ],
+   "partner_max": 5,
+   "partner_repeats": 4,
+   "opponent_max": 4,
+   "opponent_repeats": 30,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 82,
+   "size": 22,
+   "courts": 30,
    "counts": {
     "A": 10,
-    "B": 6,
+    "B": 8,
+    "C": 3,
+    "D": 0,
+    "E": 1
+   },
+   "total": 70,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 5,
+   "bound": [
+    0,
+    0,
+    5
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 25,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
+   "partner_max": 2,
+   "partner_repeats": 2,
+   "opponent_max": 4,
+   "opponent_repeats": 7,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 83,
+   "size": 8,
+   "courts": 20,
+   "counts": {
+    "A": 8,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "E": 0
+   },
+   "total": 32,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 20,
+   "counted": 20,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 2,
+   "partner_repeats": 12,
+   "opponent_max": 3,
+   "opponent_repeats": 52,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 84,
+   "size": 14,
+   "courts": 30,
+   "counts": {
+    "A": 4,
+    "B": 2,
     "C": 6,
+    "D": 1,
+    "E": 1
+   },
+   "total": 35,
+   "violations": 4,
+   "diff_sum": 4,
+   "uncounted": 8,
+   "bound": [
+    4,
+    4,
+    8
+   ],
+   "at_bound": true,
+   "balanced": 26,
+   "counted": 22,
+   "max_gap": 1,
+   "games": [
+    8,
+    9
+   ],
+   "partner_max": 2,
+   "partner_repeats": 4,
+   "opponent_max": 3,
+   "opponent_repeats": 42,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 85,
+   "size": 21,
+   "courts": 30,
+   "counts": {
+    "A": 11,
+    "B": 5,
+    "C": 3,
     "D": 2,
+    "E": 0
+   },
+   "total": 67,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 3,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 86,
+   "size": 22,
+   "courts": 30,
+   "counts": {
+    "A": 11,
+    "B": 6,
+    "C": 5,
+    "D": 0,
     "E": 0
    },
    "total": 72,
@@ -1583,243 +3148,25 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 55,
-   "counts": {
-    "A": 6,
-    "B": 6,
-    "C": 9,
-    "D": 3,
-    "E": 0
-   },
-   "total": 63,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
+   "games": [
     5,
-    5,
-    5
+    6
    ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 1,
    "e_opponent_repeats": 0
   },
   {
-   "day": 56,
+   "day": 87,
+   "size": 21,
+   "courts": 30,
    "counts": {
-    "A": 9,
-    "B": 10,
-    "C": 5,
-    "D": 0,
-    "E": 0
-   },
-   "total": 76,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 57,
-   "counts": {
-    "A": 12,
-    "B": 6,
-    "C": 6,
-    "D": 0,
-    "E": 0
-   },
-   "total": 78,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 58,
-   "counts": {
-    "A": 10,
-    "B": 8,
-    "C": 6,
-    "D": 0,
-    "E": 0
-   },
-   "total": 76,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 59,
-   "counts": {
-    "A": 10,
-    "B": 9,
-    "C": 3,
+    "A": 11,
+    "B": 7,
+    "C": 2,
     "D": 1,
-    "E": 1
-   },
-   "total": 74,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 5,
-   "bound": [
-    0,
-    0,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 3,
-   "opponent_repeats": 4,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 60,
-   "counts": {
-    "A": 12,
-    "B": 6,
-    "C": 5,
-    "D": 1,
-    "E": 0
-   },
-   "total": 77,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 61,
-   "counts": {
-    "A": 9,
-    "B": 5,
-    "C": 9,
-    "D": 0,
-    "E": 1
-   },
-   "total": 69,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 62,
-   "counts": {
-    "A": 9,
-    "B": 6,
-    "C": 8,
-    "D": 1,
-    "E": 0
-   },
-   "total": 71,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 63,
-   "counts": {
-    "A": 5,
-    "B": 14,
-    "C": 3,
-    "D": 2,
     "E": 0
    },
    "total": 70,
@@ -1835,582 +3182,28 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 2,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 64,
-   "counts": {
-    "A": 15,
-    "B": 4,
-    "C": 3,
-    "D": 0,
-    "E": 2
-   },
-   "total": 78,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 5,
-   "bound": [
-    0,
-    0,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 5,
-   "opponent_repeats": 7,
-   "e_opponent_repeats": 4
-  },
-  {
-   "day": 65,
-   "counts": {
-    "A": 12,
-    "B": 3,
-    "C": 7,
-    "D": 2,
-    "E": 0
-   },
-   "total": 73,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
+   "games": [
     5,
-    5,
-    5
+    6
    ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 66,
-   "counts": {
-    "A": 10,
-    "B": 7,
-    "C": 6,
-    "D": 1,
-    "E": 0
-   },
-   "total": 74,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 67,
-   "counts": {
-    "A": 13,
-    "B": 7,
-    "C": 3,
-    "D": 1,
-    "E": 0
-   },
-   "total": 80,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 2,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 68,
-   "counts": {
-    "A": 12,
-    "B": 5,
-    "C": 5,
-    "D": 2,
-    "E": 0
-   },
-   "total": 75,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 69,
-   "counts": {
-    "A": 11,
-    "B": 6,
-    "C": 6,
-    "D": 1,
-    "E": 0
-   },
-   "total": 75,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 70,
-   "counts": {
-    "A": 14,
-    "B": 5,
-    "C": 4,
-    "D": 1,
-    "E": 0
-   },
-   "total": 80,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 71,
-   "counts": {
-    "A": 14,
-    "B": 5,
-    "C": 4,
-    "D": 1,
-    "E": 0
-   },
-   "total": 80,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 72,
-   "counts": {
-    "A": 5,
-    "B": 8,
-    "C": 7,
-    "D": 4,
-    "E": 0
-   },
-   "total": 62,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 73,
-   "counts": {
-    "A": 7,
-    "B": 7,
-    "C": 9,
-    "D": 1,
-    "E": 0
-   },
-   "total": 68,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 74,
-   "counts": {
-    "A": 13,
-    "B": 5,
-    "C": 4,
-    "D": 2,
-    "E": 0
-   },
-   "total": 77,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 75,
-   "counts": {
-    "A": 9,
-    "B": 9,
-    "C": 5,
-    "D": 0,
-    "E": 1
-   },
-   "total": 73,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 76,
-   "counts": {
-    "A": 15,
-    "B": 5,
-    "C": 3,
-    "D": 1,
-    "E": 0
-   },
-   "total": 82,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 2,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 77,
-   "counts": {
-    "A": 8,
-    "B": 8,
-    "C": 4,
-    "D": 3,
-    "E": 1
-   },
-   "total": 67,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 78,
-   "counts": {
-    "A": 13,
-    "B": 4,
-    "C": 5,
-    "D": 2,
-    "E": 0
-   },
-   "total": 76,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 79,
-   "counts": {
-    "A": 13,
-    "B": 5,
-    "C": 5,
-    "D": 1,
-    "E": 0
-   },
-   "total": 78,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 80,
-   "counts": {
-    "A": 11,
-    "B": 9,
-    "C": 2,
-    "D": 1,
-    "E": 1
-   },
-   "total": 76,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 5,
-   "bound": [
-    0,
-    0,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 5,
+   "opponent_max": 3,
    "opponent_repeats": 4,
    "e_opponent_repeats": 0
   },
   {
-   "day": 81,
+   "day": 88,
+   "size": 21,
+   "courts": 30,
    "counts": {
-    "A": 17,
-    "B": 5,
-    "C": 2,
-    "D": 0,
+    "A": 10,
+    "B": 3,
+    "C": 6,
+    "D": 2,
     "E": 0
    },
-   "total": 87,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 82,
-   "counts": {
-    "A": 11,
-    "B": 8,
-    "C": 4,
-    "D": 0,
-    "E": 1
-   },
-   "total": 76,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 5,
-   "bound": [
-    0,
-    0,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 3,
-   "opponent_repeats": 6,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 83,
-   "counts": {
-    "A": 11,
-    "B": 4,
-    "C": 7,
-    "D": 1,
-    "E": 1
-   },
-   "total": 71,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 84,
-   "counts": {
-    "A": 8,
-    "B": 11,
-    "C": 4,
-    "D": 1,
-    "E": 0
-   },
-   "total": 74,
+   "total": 63,
    "violations": 0,
    "diff_sum": 0,
    "uncounted": 0,
@@ -2423,6 +3216,44 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 4,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 89,
+   "size": 22,
+   "courts": 30,
+   "counts": {
+    "A": 11,
+    "B": 6,
+    "C": 4,
+    "D": 1,
+    "E": 0
+   },
+   "total": 71,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
@@ -2430,223 +3261,101 @@
    "e_opponent_repeats": 0
   },
   {
-   "day": 85,
-   "counts": {
-    "A": 12,
-    "B": 5,
-    "C": 4,
-    "D": 2,
-    "E": 1
-   },
-   "total": 73,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 86,
-   "counts": {
-    "A": 11,
-    "B": 2,
-    "C": 7,
-    "D": 3,
-    "E": 1
-   },
-   "total": 67,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 87,
-   "counts": {
-    "A": 11,
-    "B": 5,
-    "C": 7,
-    "D": 1,
-    "E": 0
-   },
-   "total": 74,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 88,
-   "counts": {
-    "A": 7,
-    "B": 8,
-    "C": 7,
-    "D": 2,
-    "E": 0
-   },
-   "total": 68,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 89,
-   "counts": {
-    "A": 13,
-    "B": 6,
-    "C": 4,
-    "D": 1,
-    "E": 0
-   },
-   "total": 79,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
-   "bound": [
-    5,
-    5,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
    "day": 90,
+   "size": 18,
+   "courts": 30,
    "counts": {
-    "A": 14,
-    "B": 8,
-    "C": 1,
-    "D": 0,
-    "E": 1
-   },
-   "total": 82,
-   "violations": 5,
-   "diff_sum": 10,
-   "uncounted": 5,
-   "bound": [
-    5,
-    10,
-    5
-   ],
-   "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 91,
-   "counts": {
-    "A": 11,
-    "B": 6,
-    "C": 7,
-    "D": 0,
-    "E": 0
-   },
-   "total": 76,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
-   ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 92,
-   "counts": {
-    "A": 16,
-    "B": 3,
+    "A": 9,
+    "B": 4,
     "C": 5,
     "D": 0,
     "E": 0
    },
-   "total": 83,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
+   "total": 58,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
    "bound": [
-    5,
-    5,
-    5
+    0,
+    0,
+    0
    ],
    "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
+   "balanced": 30,
+   "counted": 30,
    "max_gap": 1,
+   "games": [
+    6,
+    7
+   ],
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 2,
+   "opponent_repeats": 11,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 91,
+   "size": 21,
+   "courts": 30,
+   "counts": {
+    "A": 14,
+    "B": 4,
+    "C": 1,
+    "D": 2,
+    "E": 0
+   },
+   "total": 72,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 4,
+   "opponent_repeats": 7,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 92,
+   "size": 22,
+   "courts": 30,
+   "counts": {
+    "A": 8,
+    "B": 7,
+    "C": 5,
+    "D": 2,
+    "E": 0
+   },
+   "total": 65,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
@@ -2655,14 +3364,16 @@
   },
   {
    "day": 93,
+   "size": 22,
+   "courts": 30,
    "counts": {
-    "A": 11,
-    "B": 5,
-    "C": 5,
-    "D": 3,
+    "A": 5,
+    "B": 6,
+    "C": 9,
+    "D": 2,
     "E": 0
    },
-   "total": 72,
+   "total": 58,
    "violations": 0,
    "diff_sum": 0,
    "uncounted": 0,
@@ -2675,6 +3386,10 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 1,
@@ -2683,70 +3398,84 @@
   },
   {
    "day": 94,
+   "size": 14,
+   "courts": 30,
    "counts": {
-    "A": 12,
-    "B": 7,
-    "C": 2,
-    "D": 2,
-    "E": 1
+    "A": 4,
+    "B": 5,
+    "C": 4,
+    "D": 1,
+    "E": 0
    },
-   "total": 75,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
+   "total": 40,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
    "bound": [
-    5,
-    5,
-    5
+    0,
+    0,
+    0
    ],
    "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
+   "balanced": 30,
+   "counted": 30,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 2,
+   "games": [
+    8,
+    9
+   ],
+   "partner_max": 2,
+   "partner_repeats": 2,
+   "opponent_max": 3,
+   "opponent_repeats": 38,
    "e_opponent_repeats": 0
   },
   {
    "day": 95,
+   "size": 12,
+   "courts": 30,
    "counts": {
-    "A": 10,
-    "B": 8,
-    "C": 6,
+    "A": 8,
+    "B": 3,
+    "C": 1,
     "D": 0,
     "E": 0
    },
-   "total": 76,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
+   "total": 43,
+   "violations": 10,
+   "diff_sum": 10,
+   "uncounted": 10,
    "bound": [
-    0,
-    0,
-    0
+    10,
+    10,
+    10
    ],
    "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "balanced": 20,
+   "counted": 20,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 2,
+   "partner_repeats": 3,
+   "opponent_max": 5,
+   "opponent_repeats": 57,
    "e_opponent_repeats": 0
   },
   {
    "day": 96,
+   "size": 22,
+   "courts": 30,
    "counts": {
-    "A": 8,
-    "B": 10,
+    "A": 10,
+    "B": 6,
     "C": 4,
     "D": 2,
     "E": 0
    },
-   "total": 72,
+   "total": 68,
    "violations": 0,
    "diff_sum": 0,
    "uncounted": 0,
@@ -2759,34 +3488,10 @@
    "balanced": 30,
    "counted": 30,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
-   "e_opponent_repeats": 0
-  },
-  {
-   "day": 97,
-   "counts": {
-    "A": 12,
-    "B": 7,
-    "C": 4,
-    "D": 1,
-    "E": 0
-   },
-   "total": 78,
-   "violations": 0,
-   "diff_sum": 0,
-   "uncounted": 0,
-   "bound": [
-    0,
-    0,
-    0
+   "games": [
+    5,
+    6
    ],
-   "at_bound": true,
-   "balanced": 30,
-   "counted": 30,
-   "max_gap": 1,
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
@@ -2794,87 +3499,139 @@
    "e_opponent_repeats": 0
   },
   {
-   "day": 98,
+   "day": 97,
+   "size": 21,
+   "courts": 30,
    "counts": {
-    "A": 9,
-    "B": 9,
-    "C": 6,
+    "A": 8,
+    "B": 7,
+    "C": 5,
     "D": 0,
-    "E": 0
+    "E": 1
    },
-   "total": 75,
-   "violations": 5,
-   "diff_sum": 5,
+   "total": 63,
+   "violations": 0,
+   "diff_sum": 0,
    "uncounted": 5,
    "bound": [
-    5,
-    5,
+    0,
+    0,
     5
    ],
    "at_bound": true,
-   "balanced": 25,
+   "balanced": 30,
    "counted": 25,
    "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 6,
+   "e_opponent_repeats": 0
+  },
+  {
+   "day": 98,
+   "size": 21,
+   "courts": 30,
+   "counts": {
+    "A": 11,
+    "B": 6,
+    "C": 2,
+    "D": 2,
+    "E": 0
+   },
+   "total": 68,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
+   "bound": [
+    0,
+    0,
+    0
+   ],
+   "at_bound": true,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 1,
+   "games": [
+    5,
+    6
+   ],
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 3,
+   "opponent_repeats": 6,
    "e_opponent_repeats": 0
   },
   {
    "day": 99,
+   "size": 17,
+   "courts": 30,
    "counts": {
-    "A": 8,
-    "B": 6,
-    "C": 9,
-    "D": 1,
-    "E": 0
+    "A": 7,
+    "B": 4,
+    "C": 3,
+    "D": 2,
+    "E": 1
    },
-   "total": 69,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
+   "total": 48,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 7,
    "bound": [
-    5,
-    5,
-    5
+    0,
+    0,
+    7
    ],
    "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
+   "balanced": 30,
+   "counted": 23,
    "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "games": [
+    7,
+    8
+   ],
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 3,
+   "opponent_repeats": 22,
    "e_opponent_repeats": 0
   },
   {
    "day": 100,
+   "size": 12,
+   "courts": 30,
    "counts": {
-    "A": 14,
-    "B": 4,
-    "C": 5,
-    "D": 1,
+    "A": 6,
+    "B": 2,
+    "C": 2,
+    "D": 2,
     "E": 0
    },
-   "total": 79,
-   "violations": 5,
-   "diff_sum": 5,
-   "uncounted": 5,
+   "total": 36,
+   "violations": 0,
+   "diff_sum": 0,
+   "uncounted": 0,
    "bound": [
-    5,
-    5,
-    5
+    0,
+    0,
+    0
    ],
    "at_bound": true,
-   "balanced": 25,
-   "counted": 25,
-   "max_gap": 1,
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
+   "balanced": 30,
+   "counted": 30,
+   "max_gap": 0,
+   "games": [
+    10,
+    10
+   ],
+   "partner_max": 2,
+   "partner_repeats": 8,
+   "opponent_max": 6,
+   "opponent_repeats": 62,
    "e_opponent_repeats": 0
   }
  ]

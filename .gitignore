@@ -4,3 +4,5 @@ CLAUDE.md
 backup/
 __pycache__/
 .DS_Store
+# 実際の会場と日時を含むため公開しない
+kintone_*.csv
