@@ -25,6 +25,7 @@ section>p{max-width:1160px}.note{font-size:14px;color:var(--sub)}
 .pair2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.lab{font-size:14px;font-weight:700;margin-bottom:6px}
 .ct small{font-size:12px}.ct b small{display:block;font-weight:500}.ct{display:grid;grid-template-columns:1fr 52px 1fr;margin-bottom:5px;color:#fff;background:var(--ok);border-radius:4px;font-size:14px;line-height:1.45}
 .ct div{padding:6px 8px}.ct div:last-child{text-align:right}.ct b{display:grid;place-content:center;text-align:center;line-height:1.35;border-inline:1px solid #ffffff80;font-size:13px;white-space:nowrap}
+.ct div{white-space:nowrap}.rounds .ct{grid-template-columns:1fr 42px 1fr;font-size:13px}.rounds .ct div{padding-inline:5px}.rounds .ct small{font-size:11px}
 .ct.bad{background:var(--bad)}.ct.e{background:var(--e)}
 .ct.draft{background:none;color:var(--sub);outline:1.5px dashed var(--sub);outline-offset:-1.5px}.ct.draft b{border-color:var(--line)}
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.flow>div{display:grid;grid-template-columns:1fr 1fr;gap:3px;font-size:14px;text-align:center;line-height:1.35}.flow span{background:var(--ok);color:#fff;border-radius:4px;padding:9px 2px}.flow span+span{background:var(--wash);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ok)}
@@ -54,7 +55,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .st{margin-bottom:16px}.st p{margin:0 0 4px}.st>div{display:flex;gap:2px;height:28px}.st>div>span{border-radius:4px;color:#fff;font:700 14px/28px inherit;font-family:inherit;white-space:nowrap}
 summary{cursor:pointer;font-weight:700;min-height:44px;padding-block:8px}
 #tip{position:fixed;z-index:9;pointer-events:none;background:#14202b;color:#fff;padding:6px 10px;border-radius:4px;font-size:13px;line-height:1.5;max-width:260px;box-shadow:0 0 0 1px #ffffff40}
-@media(max-width:1000px){.day{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1160px){.day{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.step{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.fx{grid-template-columns:minmax(0,1fr)}.fx .f{font-size:17px}}
 @media(max-width:600px){.num{font-size:13px}.num :is(th,td){white-space:normal;padding-right:6px}.num td{white-space:nowrap}.cmp :is(th,td){white-space:normal;padding-inline:5px}.cmp :is(th,td):nth-child(2),.cmp :is(th,td):nth-child(3){white-space:nowrap}}
 @media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(10,minmax(0,1fr))}.rounds,.pair2{grid-template-columns:minmax(0,1fr)}#plays{width:560px}.log table{font-size:13px}.rk{grid-template-columns:minmax(0,1fr)}.rk>b{margin-top:4px}}
@@ -67,7 +69,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;padding-block:8px}
 <main>
 <section class="band"><h2>組合せの決め方</h2>
 <p>ペアが確定するのは、各試合の直前です。その試合の分だけを決め、全コートが終わったら次の試合を決めます。シミュレーションの1回目（参加者15人）を例に、順を追って示します。</p>
-<div class="step"><div><div class="when">練習会が始まる前</div><h3>参加者の実力を数字にする</h3><p>ランクごとに実力値を決めておきます。両ペアの実力値の合計が同じなら「均等」と判定します。</p></div><div class="rk" id="s1"></div></div>
+<div class="step"><div><div class="when">練習会が始まる前</div><h3>参加者の実力を数字にする</h3><p>ランクごとに実力値を決めておきます。両ペアの実力値の合計が同じなら「均等」と判定します。</p><p>参加者は架空の人で、名前はランクと番号で表します。「A1_5さん」は、ランクA1の5番の人です。</p></div><div class="rk" id="s1"></div></div>
 <p class="note">以下の図では、( ) 内が選手の実力値、中央がペアごとの実力値の合計です。</p>
 <div class="step"><div><div class="when">1試合目の直前</div><h3>最後の試合まで見通して、今の試合だけ確定する</h3><p>いま良い組合せだけを選ぶと、後の試合で残った人どうしの実力が釣り合わないことがあります。そこで、10試合目までに均等なコートを最も多くできる「出場する人のランクの組」を計算し、その中から今の試合の組合せと、休む人を決めます。</p></div><div class="pair2"><div><div class="lab">1試合目として確定</div><div id="s2a"></div></div><div><div class="lab">1試合目に休む3人</div><div class="chips" id="s2b"></div></div></div></div>
 <div class="step"><div><div class="when">2試合目の直前</div><h3>試合数の少ない人から出場する</h3><p>出場回数が最も少ない人を、優先して出場させます。この例では、1試合目に休んだ3人が全員出場し、残りの枠に入る人を、実力の釣り合いと顔ぶれを見て選びます。</p></div><div class="pair2"><div><div class="lab">2試合目として確定（下線 = 1試合目に休んだ人）</div><div id="s3"></div></div><div><div class="lab">2試合目に休む3人</div><div class="chips" id="rest"></div></div></div></div>
@@ -134,12 +136,13 @@ const $=i=>document.getElementById(i),V={A:4,B:3,C:2,D:1,E:0},sum=(a,b)=>V[a[0]]
 const kind=c=>sum(c[0],c[1])!==sum(c[2],c[3])?'bad':c.some(n=>n[0]==='E')?'e':'';
 const key=n=>{const[a,b]=n.split('_');return a.padEnd(2)+b.padStart(2,'0')};
 const people=cs=>[...new Set(cs.flat())].sort((a,b)=>key(a)<key(b)?-1:1);
-let under=new Set();const nm=n=>`${under.has(n)?`<u>${n}</u>`:n} <small>(${V[n[0]]})</small>`,rel=c=>{const a=sum(c[0],c[1]),b=sum(c[2],c[3]);return`${a} ${a===b?'=':'≠'} ${b}`};
+const san=n=>n+'さん';
+let under=new Set();const nm=n=>`${under.has(n)?`<u>${san(n)}</u>`:san(n)} <small>(${V[n[0]]})</small>`,rel=c=>{const a=sum(c[0],c[1]),b=sum(c[2],c[3]);return`${a} ${a===b?'=':'≠'} ${b}`};
 const court=(c,k=kind(c))=>`<div class="ct ${k}"><div>${nm(c[0])}<br>${nm(c[1])}</div><b><small>合計</small>${rel(c)}</b><div>${nm(c[2])}<br>${nm(c[3])}</div></div>`;
 // 決め方の図
 const pat=c=>[c.slice(0,2),c.slice(2)].map(p=>p.map(n=>n[0]).sort().join('')).sort().join();
 const E0=M[X],C0=S.daily[X].n>=12?3:Math.floor(S.daily[X].n/4),g1=E0.slice(0,C0),g2=E0.slice(C0,2*C0);
-const H=g1.find(c=>pat(c)==='AD,BC'),all=people(E0),out=g=>all.filter(n=>!g.flat().includes(n)),chips=a=>a.map(n=>`<i>${n}</i>`).join('');
+const H=g1.find(c=>pat(c)==='AD,BC'),all=people(E0),out=g=>all.filter(n=>!g.flat().includes(n)),chips=a=>a.map(n=>`<i>${san(n)}</i>`).join('');
 $('s1').innerHTML=['A','B','C','D','E'].filter(k=>all.some(n=>n[0]===k)).map(k=>`<b>${k}　実力値 ${V[k]}</b><div>${chips(all.filter(n=>n[0]===k))}</div>`).join('');
 $('s2a').innerHTML=g1.map(c=>court(c)).join('');$('s2b').innerHTML=chips(out(g1));
 under=new Set(out(g1));$('s3').innerHTML=g2.map(c=>court(c)).join('');under=new Set();$('rest').innerHTML=chips(out(g2));
@@ -152,18 +155,18 @@ $('bysize').innerHTML=Z.map(z=>{const p=z.b/z.t*100;return`<div class="pr"><span
 const mr=Math.max(...Z.map(z=>z.p/z.N));
 $('repeats').innerHTML=Z.map(z=>`<div class="pr"><span><b>${z.k}人</b>（${z.N}回）</span><span><i style="width:${z.p/z.N/mr*72}%"></i>${(z.p/z.N).toFixed(1)}回</span></div>`).join('');
 $('calc').innerHTML=court(H);
-$('e1').innerHTML=`例：${H[0]}・${H[1]} と ${H[2]}・${H[3]} の対戦では、<var>d</var><sub>c</sub> = |(${V[H[0][0]]} + ${V[H[1][0]]}) − (${V[H[2][0]]} + ${V[H[3][0]]})| = 0。Eの人もいないので、<var>v</var><sub>c</sub> = <var>u</var><sub>c</sub> = 0。`;
-const eq=p=>`${p[0]}（${V[p[0][0]]}）+ ${p[1]}（${V[p[1][0]]}）= ${sum(p[0],p[1])}`;
+$('e1').innerHTML=`例：${san(H[0])}・${san(H[1])} と ${san(H[2])}・${san(H[3])} の対戦では、<var>d</var><sub>c</sub> = |(${V[H[0][0]]} + ${V[H[1][0]]}) − (${V[H[2][0]]} + ${V[H[3][0]]})| = 0。Eの人もいないので、<var>v</var><sub>c</sub> = <var>u</var><sub>c</sub> = 0。`;
+const eq=p=>`${san(p[0])}（${V[p[0][0]]}）+ ${san(p[1])}（${V[p[1][0]]}）= ${sum(p[0],p[1])}`;
 $('calct').innerHTML=`ペア1：${eq(H.slice(0,2))}<br>ペア2：${eq(H.slice(2))}<br>実力の差は 0 なので「均等」。Eの人もいないので「カウント対象」。`;
-const pt=(n,x,y)=>`<circle cx="${x}" cy="${y}" r="27" fill="#fff"/><text x="${x}" y="${y+8}" font-size="23" font-weight="900" fill="#0f4c81">${V[n[0]]}</text><text x="${x}" y="${y+48}" font-size="17" font-weight="700" fill="#fff">${n}</text>`;
-$('court').innerHTML=`<svg viewBox="0 0 560 330" role="img" aria-label="コートの例。${H[0]}と${H[1]}のペアと、${H[2]}と${H[3]}のペア。実力値の合計はどちらも5" text-anchor="middle" font-family="inherit"><rect x="4" y="4" width="552" height="262" fill="#2f7fc4"/><g fill="none" stroke="#fff" stroke-width="3"><rect x="4" y="4" width="552" height="262"/><path d="M4 26H556M4 244H556M36 4V266M524 4V266M196 4V266M364 4V266M4 135H196M364 135H556"/></g><path d="M280 0V270" stroke="#fff" stroke-width="7" stroke-dasharray="3 3"/>${pt(H[0],116,64)}${pt(H[1],116,180)}${pt(H[2],444,64)}${pt(H[3],444,180)}<g font-size="21" font-weight="700" fill="#fff"><text x="116" y="306">実力値の合計 ${sum(H[0],H[1])}</text><text x="280" y="306">=</text><text x="444" y="306">実力値の合計 ${sum(H[2],H[3])}</text></g></svg>`;
+const pt=(n,x,y)=>`<circle cx="${x}" cy="${y}" r="27" fill="#fff"/><text x="${x}" y="${y+8}" font-size="23" font-weight="900" fill="#0f4c81">${V[n[0]]}</text><text x="${x}" y="${y+48}" font-size="17" font-weight="700" fill="#fff">${san(n)}</text>`;
+$('court').innerHTML=`<svg viewBox="0 0 560 330" role="img" aria-label="コートの例。${san(H[0])}と${san(H[1])}のペアと、${san(H[2])}と${san(H[3])}のペア。実力値の合計はどちらも5" text-anchor="middle" font-family="inherit"><rect x="4" y="4" width="552" height="262" fill="#2f7fc4"/><g fill="none" stroke="#fff" stroke-width="3"><rect x="4" y="4" width="552" height="262"/><path d="M4 26H556M4 244H556M36 4V266M524 4V266M196 4V266M364 4V266M4 135H196M364 135H556"/></g><path d="M280 0V270" stroke="#fff" stroke-width="7" stroke-dasharray="3 3"/>${pt(H[0],116,64)}${pt(H[1],116,180)}${pt(H[2],444,64)}${pt(H[3],444,180)}<g font-size="21" font-weight="700" fill="#fff"><text x="116" y="306">実力値の合計 ${sum(H[0],H[1])}</text><text x="280" y="306">=</text><text x="444" y="306">実力値の合計 ${sum(H[2],H[3])}</text></g></svg>`;
 // 100回分の結果
 $('days').innerHTML=S.daily.map((d,i)=>`<button id="day-${i+1}" class="${d.v?'odd':''}" data-i="${i}" aria-pressed="false" aria-label="${i+1}回目 参加者${d.n}人、均等でないコート${d.v}コート、E ${d.c.E}人" data-tip="${i+1}回目：参加者 ${d.n}人、均等でない ${d.v}コート、カウント対象 ${d.k}コート（全${M[i].length}コート）">${i+1}<small>回目</small><small>${d.n}人</small>${d.c.E?'<i></i>':''}</button>`).join('');
 // 参加者ごとに、1〜10試合目の終了時点での累計試合数を数える
 function plays(i){const C=M[i].length/10,R=ten.map(r=>new Set(M[i].slice(r*C,r*C+C).flat())),names=people(M[i]);
 const T=names.map(n=>{let c=0;return R.map(s=>c+=s.has(n))});
 const gap=R.map((_,r)=>{const v=T.map(t=>t[r]);return Math.max(...v)-Math.min(...v)});
-$('plays').innerHTML=`<thead><tr><th scope="col">参加者</th>${ten.map(r=>`<th scope="col">${r+1}<small>試合目</small></th>`).join('')}</tr></thead><tbody>${names.map((n,j)=>`<tr><th scope="row">${n}</th>${T[j].map((c,r)=>R[r].has(n)?`<td class="on" aria-label="${c} 出場">${c}</td>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">最大の差</th>${gap.map(g=>`<td>${g}</td>`).join('')}</tr></tfoot>`}
+$('plays').innerHTML=`<thead><tr><th scope="col">参加者</th>${ten.map(r=>`<th scope="col">${r+1}<small>試合目</small></th>`).join('')}</tr></thead><tbody>${names.map((n,j)=>`<tr><th scope="row">${san(n)}</th>${T[j].map((c,r)=>R[r].has(n)?`<td class="on" aria-label="${c} 出場">${c}</td>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">最大の差</th>${gap.map(g=>`<td>${g}</td>`).join('')}</tr></tfoot>`}
 function show(i){const d=S.daily[i];
 document.querySelectorAll('#days button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
 $('dt').textContent=`${i+1}回目のコート割と試合数（参加者${d.n}人）`;
@@ -176,7 +179,7 @@ show(0);
 $('mem').innerHTML=Object.entries(S.members).map(([k,n])=>`<div class="pr"><b>${k}</b><span><i style="width:${n/80*80}%"></i>${n}人</span></div>`).join('');
 const P=Object.entries(S.patterns),mx=P[0][1];
 $('pats').innerHTML=P.map(([k,n])=>`<div class="pr"><span>${k.replace('-',' 対 ')}</span><span><i style="width:${n/mx*72}%"></i>${n}コート</span></div>`).join('');
-$('log').innerHTML=M.flatMap((day,i)=>{const C=day.length/10;return day.map((c,j)=>{if(kind(c)!=='bad')return'';const t=Math.floor(j/C);return`<tr><td>${i+1}回目</td><td>${t+1}試合目</td><td>第${j%C+1}コート</td><td>${c[0]}、${c[1]}</td><td>${c[2]}、${c[3]}</td><td>${rel(c)}</td><td>${(sum(c[0],c[1])+sum(c[2],c[3]))%2?'出場する人の合計が奇数':'ランクの組が釣り合わない'}</td></tr>`})}).join('');
+$('log').innerHTML=M.flatMap((day,i)=>{const C=day.length/10;return day.map((c,j)=>{if(kind(c)!=='bad')return'';const t=Math.floor(j/C);return`<tr><td>${i+1}回目</td><td>${t+1}試合目</td><td>第${j%C+1}コート</td><td>${san(c[0])}、${san(c[1])}</td><td>${san(c[2])}、${san(c[3])}</td><td>${rel(c)}</td><td>${(sum(c[0],c[1])+sum(c[2],c[3]))%2?'出場する人の合計が奇数':'ランクの組が釣り合わない'}</td></tr>`})}).join('');
 $('daily').innerHTML=S.daily.map((d,i)=>`<tr><td>${i+1}回目</td><td>${d.n}人</td><td>${'ABCDE'.split('').map(r=>d.c[r]).join('・')}人</td><td>${M[i].length}コート</td><td>${d.v}コート</td><td>${d.k}コート</td><td>${d.p}回</td><td>${d.o}回</td></tr>`).join('');
 const tip=$('tip'),on=e=>{const t=e.target.closest?.('[data-tip]');if(!t){tip.hidden=true;return}tip.textContent=t.dataset.tip;tip.hidden=false;const r=t.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left))+'px';tip.style.top=(r.top>60?r.top-tip.offsetHeight-6:r.bottom+6)+'px'};
 addEventListener('pointerover',on);addEventListener('focusin',on);addEventListener('scroll',()=>tip.hidden=true,{passive:true});
