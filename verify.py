@@ -12,7 +12,7 @@ COUNTED = {frozenset(x) if x[0] != x[1] else frozenset(x[:1]) for x in [
 
 rows = list(csv.DictReader(open(OUT / "matches.csv", encoding="utf-8-sig")))
 summary = json.loads((OUT / "summary.json").read_text("utf-8"))
-assert len(rows) == 3000
+ACTUAL = {8: 1, 11: 1, 12: 2, 13: 1, 14: 1, 15: 1, 17: 1, 18: 2, 21: 3, 22: 2, 24: 3}
 days = defaultdict(lambda: defaultdict(list))
 balanced = counted = 0
 for r in rows:
@@ -26,17 +26,29 @@ for r in rows:
     assert (diff > 0) == bool(r["cause"])
     balanced += diff == 0
     counted += is_counted
-unavoidable = 0
+sizes = Counter()
+runs = defaultdict(Counter)  # 参加人数ごとの連続の数
 for day, rounds in days.items():
     everyone = {n for names in rounds.values() for n in names}
-    assert len(everyone) == 24 and sorted(rounds) == list(range(1, 11))
+    slots = 4 * min(3, len(everyone) // 4)
+    sizes[len(everyone)] += 1
+    assert sorted(rounds) == list(range(1, 11))
     played = Counter({n: 0 for n in everyone})
     for k in range(1, 11):
-        assert len(rounds[k]) == len(set(rounds[k])) == 12
+        assert len(rounds[k]) == len(set(rounds[k])) == slots
         played.update(rounds[k])
         assert max(played.values()) - min(played.values()) <= 1
-    assert set(played.values()) == {5}
-    unavoidable += 5 * (sum(S[n[0]] for n in everyone) % 2)
-assert len(days) == 100
-assert (balanced, counted) == (summary["all"]["balanced"], summary["all"]["counted"])
-print(f"OK: 均等 {balanced}, カウント対象 {counted}, 違反 {3000 - balanced}, 奇数による下限 {unavoidable}")
+    for n in everyone:
+        line = "".join("o" if n in rounds[k] else "-" for k in range(1, 11))
+        for name, pattern in (("triple_plays", "ooo"), ("triple_rests", "---"), ("double_plays", "oo")):
+            runs[len(everyone)][name] += sum(line.startswith(pattern, i) for i in range(10))
+assert len(days) == 100 and set(sizes) == set(ACTUAL)
+assert all(abs(sizes[k] - 100 * c / 18) < 1 for k, c in ACTUAL.items())
+assert (len(rows), balanced, counted) == tuple(summary["all"][k] for k in ("courts", "balanced", "counted"))
+for k, found in runs.items():
+    for name in ("triple_plays", "triple_rests", "double_plays"):
+        assert found[name] == summary["by_size"][str(k)][name], (k, name)
+print(f"OK: 全 {len(rows)}コート, 均等 {balanced}, カウント対象 {counted}, 均等でない {len(rows) - balanced}")
+print("参加人数ごとの回数", dict(sorted(sizes.items())))
+total = sum(runs.values(), Counter())
+print(f"3連続試合 {total['triple_plays']}回, 3連続休み {total['triple_rests']}回, 2連続試合 {total['double_plays']}回")
