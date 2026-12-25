@@ -53,6 +53,9 @@
    "violations": 20,
    "partner_repeats": 103,
    "opponent_repeats": 318,
+   "triple_plays": 384,
+   "triple_rests": 0,
+   "double_plays": 432,
    "games": [
     10,
     10
@@ -64,8 +67,11 @@
    "balanced": 117,
    "counted": 110,
    "violations": 3,
-   "partner_repeats": 17,
-   "opponent_repeats": 181,
+   "partner_repeats": 19,
+   "opponent_repeats": 195,
+   "triple_plays": 96,
+   "triple_rests": 0,
+   "double_plays": 270,
    "games": [
     7,
     8
@@ -79,6 +85,9 @@
    "violations": 60,
    "partner_repeats": 100,
    "opponent_repeats": 649,
+   "triple_plays": 1056,
+   "triple_rests": 0,
+   "double_plays": 1188,
    "games": [
     10,
     10
@@ -90,8 +99,11 @@
    "balanced": 130,
    "counted": 125,
    "violations": 20,
-   "partner_repeats": 28,
-   "opponent_repeats": 243,
+   "partner_repeats": 33,
+   "opponent_repeats": 235,
+   "triple_plays": 400,
+   "triple_rests": 0,
+   "double_plays": 495,
    "games": [
     9,
     10
@@ -103,8 +115,11 @@
    "balanced": 132,
    "counted": 128,
    "violations": 18,
-   "partner_repeats": 6,
-   "opponent_repeats": 199,
+   "partner_repeats": 12,
+   "opponent_repeats": 200,
+   "triple_plays": 320,
+   "triple_rests": 0,
+   "double_plays": 450,
    "games": [
     8,
     9
@@ -116,8 +131,11 @@
    "balanced": 176,
    "counted": 160,
    "violations": 4,
-   "partner_repeats": 11,
-   "opponent_repeats": 205,
+   "partner_repeats": 4,
+   "opponent_repeats": 199,
+   "triple_plays": 288,
+   "triple_rests": 0,
+   "double_plays": 486,
    "games": [
     8,
     8
@@ -130,7 +148,10 @@
    "counted": 142,
    "violations": 1,
    "partner_repeats": 3,
-   "opponent_repeats": 90,
+   "opponent_repeats": 88,
+   "triple_plays": 80,
+   "triple_rests": 0,
+   "double_plays": 315,
    "games": [
     7,
     8
@@ -142,8 +163,11 @@
    "balanced": 330,
    "counted": 324,
    "violations": 0,
-   "partner_repeats": 4,
-   "opponent_repeats": 124,
+   "partner_repeats": 10,
+   "opponent_repeats": 220,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 594,
    "games": [
     6,
     7
@@ -155,8 +179,11 @@
    "balanced": 510,
    "counted": 490,
    "violations": 0,
-   "partner_repeats": 0,
-   "opponent_repeats": 72,
+   "partner_repeats": 4,
+   "opponent_repeats": 106,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 463,
    "games": [
     5,
     6
@@ -168,8 +195,11 @@
    "balanced": 330,
    "counted": 325,
    "violations": 0,
-   "partner_repeats": 2,
-   "opponent_repeats": 16,
+   "partner_repeats": 3,
+   "opponent_repeats": 69,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 200,
    "games": [
     5,
     6
@@ -181,8 +211,11 @@
    "balanced": 475,
    "counted": 470,
    "violations": 35,
-   "partner_repeats": 0,
-   "opponent_repeats": 15,
+   "partner_repeats": 19,
+   "opponent_repeats": 391,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
    "games": [
     5,
     5
@@ -199,6 +232,10 @@
  "bound_violations": 161,
  "bound_uncounted": 256,
  "days_at_bound": 100,
+ "days_streak_optimal": 100,
+ "triple_plays": 2624,
+ "triple_rests": 0,
+ "double_plays": 4893,
  "max_gap": 1,
  "all_balanced_days": 72,
  "rule1_violations": 0,
@@ -212,24 +249,24 @@
   "2": 10
  },
  "patterns_counted": {
-  "AB-AB": 483,
-  "AA-AA": 475,
-  "AC-AC": 465,
-  "AC-BB": 421,
-  "AD-BC": 300,
-  "BC-BC": 156,
-  "BB-BB": 87,
-  "CC-CC": 84,
-  "BD-CC": 79,
-  "AD-AD": 42,
-  "BD-BD": 22,
-  "CD-CD": 10
+  "AC-AC": 500,
+  "AB-AB": 495,
+  "AA-AA": 447,
+  "AC-BB": 440,
+  "AD-BC": 289,
+  "BC-BC": 161,
+  "BD-CC": 92,
+  "BB-BB": 65,
+  "CC-CC": 60,
+  "AD-AD": 44,
+  "BD-BD": 19,
+  "CD-CD": 12
  },
  "balanced_with_e": 95,
  "partner_slots": 5760,
  "opponent_slots": 11520,
- "partner_repeats": 274,
- "opponent_repeats": 2112,
+ "partner_repeats": 310,
+ "opponent_repeats": 2670,
  "e_opponent_repeats": 11,
  "partner_max": 5,
  "opponent_max": 10,
@@ -257,6 +294,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 48,
+   "triple_rests": 0,
+   "double_plays": 81,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     8,
@@ -265,7 +306,7 @@
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 3,
-   "opponent_repeats": 34,
+   "opponent_repeats": 36,
    "e_opponent_repeats": 0
   },
   {
@@ -291,6 +332,10 @@
    "at_bound": true,
    "balanced": 20,
    "counted": 20,
+   "triple_plays": 16,
+   "triple_rests": 0,
+   "double_plays": 45,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     7,
@@ -299,7 +344,7 @@
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 4,
-   "opponent_repeats": 32,
+   "opponent_repeats": 34,
    "e_opponent_repeats": 0
   },
   {
@@ -325,6 +370,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 18,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -332,8 +381,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 3,
-   "opponent_repeats": 3,
+   "opponent_max": 4,
+   "opponent_repeats": 7,
    "e_opponent_repeats": 0
   },
   {
@@ -359,6 +408,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 27,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -367,7 +420,7 @@
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
-   "opponent_repeats": 4,
+   "opponent_repeats": 3,
    "e_opponent_repeats": 0
   },
   {
@@ -393,6 +446,10 @@
    "at_bound": true,
    "balanced": 20,
    "counted": 20,
+   "triple_plays": 64,
+   "triple_rests": 0,
+   "double_plays": 72,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -427,14 +484,18 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 16,
+   "triple_rests": 0,
+   "double_plays": 63,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     7,
     8
    ],
-   "partner_max": 2,
-   "partner_repeats": 1,
-   "opponent_max": 4,
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 3,
    "opponent_repeats": 16,
    "e_opponent_repeats": 0
   },
@@ -461,6 +522,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -468,8 +533,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 2,
+   "opponent_max": 3,
+   "opponent_repeats": 21,
    "e_opponent_repeats": 0
   },
   {
@@ -495,6 +560,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 20,
+   "triple_plays": 96,
+   "triple_rests": 0,
+   "double_plays": 108,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -529,15 +598,19 @@
    "at_bound": true,
    "balanced": 20,
    "counted": 20,
+   "triple_plays": 16,
+   "triple_rests": 0,
+   "double_plays": 45,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     7,
     8
    ],
-   "partner_max": 3,
-   "partner_repeats": 5,
+   "partner_max": 2,
+   "partner_repeats": 3,
    "opponent_max": 5,
-   "opponent_repeats": 25,
+   "opponent_repeats": 30,
    "e_opponent_repeats": 0
   },
   {
@@ -563,6 +636,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 25,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 27,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -570,8 +647,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 3,
+   "opponent_max": 3,
+   "opponent_repeats": 7,
    "e_opponent_repeats": 0
   },
   {
@@ -597,6 +674,10 @@
    "at_bound": true,
    "balanced": 25,
    "counted": 25,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -604,8 +685,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 3,
+   "opponent_repeats": 18,
    "e_opponent_repeats": 0
   },
   {
@@ -631,6 +712,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 20,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -638,8 +723,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 5,
    "e_opponent_repeats": 0
   },
   {
@@ -665,6 +750,10 @@
    "at_bound": true,
    "balanced": 20,
    "counted": 20,
+   "triple_plays": 96,
+   "triple_rests": 0,
+   "double_plays": 108,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -699,6 +788,10 @@
    "at_bound": true,
    "balanced": 20,
    "counted": 20,
+   "triple_plays": 96,
+   "triple_rests": 0,
+   "double_plays": 108,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -733,15 +826,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
     5
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
+   "partner_max": 5,
+   "partner_repeats": 8,
+   "opponent_max": 5,
+   "opponent_repeats": 39,
    "e_opponent_repeats": 0
   },
   {
@@ -767,6 +864,10 @@
    "at_bound": true,
    "balanced": 20,
    "counted": 20,
+   "triple_plays": 96,
+   "triple_rests": 0,
+   "double_plays": 108,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -801,6 +902,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 54,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     6,
@@ -808,8 +913,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 5,
-   "opponent_repeats": 12,
+   "opponent_max": 7,
+   "opponent_repeats": 22,
    "e_opponent_repeats": 0
   },
   {
@@ -835,6 +940,10 @@
    "at_bound": true,
    "balanced": 25,
    "counted": 25,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -842,8 +951,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 5,
+   "opponent_repeats": 26,
    "e_opponent_repeats": 0
   },
   {
@@ -869,15 +978,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
     5
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 3,
+   "partner_max": 2,
+   "partner_repeats": 2,
+   "opponent_max": 5,
+   "opponent_repeats": 22,
    "e_opponent_repeats": 0
   },
   {
@@ -903,15 +1016,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 54,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     6,
     7
    ],
-   "partner_max": 2,
-   "partner_repeats": 1,
-   "opponent_max": 4,
-   "opponent_repeats": 15,
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 7,
+   "opponent_repeats": 23,
    "e_opponent_repeats": 0
   },
   {
@@ -937,6 +1054,10 @@
    "at_bound": true,
    "balanced": 10,
    "counted": 10,
+   "triple_plays": 64,
+   "triple_rests": 0,
+   "double_plays": 72,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -971,6 +1092,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 24,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 54,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     6,
@@ -978,8 +1103,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 3,
-   "opponent_repeats": 11,
+   "opponent_max": 4,
+   "opponent_repeats": 20,
    "e_opponent_repeats": 0
   },
   {
@@ -1005,15 +1130,19 @@
    "at_bound": true,
    "balanced": 25,
    "counted": 25,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
     5
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 3,
+   "opponent_repeats": 28,
    "e_opponent_repeats": 0
   },
   {
@@ -1039,6 +1168,10 @@
    "at_bound": true,
    "balanced": 20,
    "counted": 20,
+   "triple_plays": 64,
+   "triple_rests": 0,
+   "double_plays": 72,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -1073,15 +1206,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 80,
+   "triple_rests": 0,
+   "double_plays": 99,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     9,
     10
    ],
-   "partner_max": 3,
-   "partner_repeats": 2,
-   "opponent_max": 7,
-   "opponent_repeats": 50,
+   "partner_max": 4,
+   "partner_repeats": 8,
+   "opponent_max": 6,
+   "opponent_repeats": 45,
    "e_opponent_repeats": 0
   },
   {
@@ -1107,15 +1244,19 @@
    "at_bound": true,
    "balanced": 29,
    "counted": 29,
+   "triple_plays": 16,
+   "triple_rests": 0,
+   "double_plays": 63,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     7,
     8
    ],
-   "partner_max": 2,
-   "partner_repeats": 1,
-   "opponent_max": 2,
-   "opponent_repeats": 18,
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 3,
+   "opponent_repeats": 17,
    "e_opponent_repeats": 0
   },
   {
@@ -1141,6 +1282,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 25,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 27,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -1148,8 +1293,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 3,
+   "opponent_max": 3,
+   "opponent_repeats": 5,
    "e_opponent_repeats": 0
   },
   {
@@ -1175,6 +1320,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -1182,8 +1331,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 5,
+   "opponent_repeats": 23,
    "e_opponent_repeats": 0
   },
   {
@@ -1209,6 +1358,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 27,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -1217,7 +1370,7 @@
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
-   "opponent_repeats": 1,
+   "opponent_repeats": 3,
    "e_opponent_repeats": 0
   },
   {
@@ -1243,15 +1396,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 54,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     6,
     7
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 3,
-   "opponent_repeats": 8,
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 4,
+   "opponent_repeats": 18,
    "e_opponent_repeats": 0
   },
   {
@@ -1277,6 +1434,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 27,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -1284,8 +1445,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 1,
+   "opponent_max": 3,
+   "opponent_repeats": 4,
    "e_opponent_repeats": 0
   },
   {
@@ -1311,6 +1472,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -1318,8 +1483,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 3,
+   "opponent_repeats": 19,
    "e_opponent_repeats": 0
   },
   {
@@ -1345,6 +1510,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 18,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -1352,8 +1521,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 6,
    "e_opponent_repeats": 0
   },
   {
@@ -1379,6 +1548,10 @@
    "at_bound": true,
    "balanced": 20,
    "counted": 20,
+   "triple_plays": 96,
+   "triple_rests": 0,
+   "double_plays": 108,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -1413,15 +1586,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 22,
+   "triple_plays": 48,
+   "triple_rests": 0,
+   "double_plays": 81,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     8,
     8
    ],
    "partner_max": 2,
-   "partner_repeats": 6,
+   "partner_repeats": 1,
    "opponent_max": 8,
-   "opponent_repeats": 44,
+   "opponent_repeats": 39,
    "e_opponent_repeats": 7
   },
   {
@@ -1447,6 +1624,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -1454,8 +1635,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 19,
    "e_opponent_repeats": 0
   },
   {
@@ -1481,15 +1662,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
     5
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "partner_max": 5,
+   "partner_repeats": 4,
+   "opponent_max": 3,
+   "opponent_repeats": 19,
    "e_opponent_repeats": 0
   },
   {
@@ -1515,6 +1700,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -1522,8 +1711,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 3,
+   "opponent_repeats": 19,
    "e_opponent_repeats": 0
   },
   {
@@ -1549,15 +1738,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 54,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     6,
     7
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 16,
+   "partner_max": 3,
+   "partner_repeats": 3,
+   "opponent_max": 3,
+   "opponent_repeats": 20,
    "e_opponent_repeats": 0
   },
   {
@@ -1583,15 +1776,19 @@
    "at_bound": true,
    "balanced": 19,
    "counted": 19,
+   "triple_plays": 16,
+   "triple_rests": 0,
+   "double_plays": 45,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     7,
     8
    ],
    "partner_max": 2,
-   "partner_repeats": 1,
+   "partner_repeats": 2,
    "opponent_max": 5,
-   "opponent_repeats": 31,
+   "opponent_repeats": 29,
    "e_opponent_repeats": 0
   },
   {
@@ -1617,15 +1814,19 @@
    "at_bound": true,
    "balanced": 22,
    "counted": 22,
+   "triple_plays": 64,
+   "triple_rests": 0,
+   "double_plays": 90,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     8,
     9
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
+   "partner_max": 2,
+   "partner_repeats": 2,
    "opponent_max": 8,
-   "opponent_repeats": 41,
+   "opponent_repeats": 44,
    "e_opponent_repeats": 0
   },
   {
@@ -1651,6 +1852,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 18,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -1658,8 +1863,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 9,
    "e_opponent_repeats": 0
   },
   {
@@ -1685,15 +1890,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 22,
+   "triple_plays": 48,
+   "triple_rests": 0,
+   "double_plays": 81,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     8,
     8
    ],
    "partner_max": 2,
-   "partner_repeats": 3,
+   "partner_repeats": 2,
    "opponent_max": 6,
-   "opponent_repeats": 27,
+   "opponent_repeats": 29,
    "e_opponent_repeats": 0
   },
   {
@@ -1719,6 +1928,10 @@
    "at_bound": true,
    "balanced": 25,
    "counted": 25,
+   "triple_plays": 80,
+   "triple_rests": 0,
+   "double_plays": 99,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     9,
@@ -1753,6 +1966,10 @@
    "at_bound": true,
    "balanced": 20,
    "counted": 20,
+   "triple_plays": 64,
+   "triple_rests": 0,
+   "double_plays": 72,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -1787,15 +2004,19 @@
    "at_bound": true,
    "balanced": 25,
    "counted": 20,
+   "triple_plays": 80,
+   "triple_rests": 0,
+   "double_plays": 99,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     9,
     10
    ],
-   "partner_max": 2,
-   "partner_repeats": 10,
+   "partner_max": 3,
+   "partner_repeats": 8,
    "opponent_max": 5,
-   "opponent_repeats": 51,
+   "opponent_repeats": 49,
    "e_opponent_repeats": 0
   },
   {
@@ -1821,15 +2042,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 27,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
     6
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
+   "partner_max": 2,
+   "partner_repeats": 1,
    "opponent_max": 2,
-   "opponent_repeats": 5,
+   "opponent_repeats": 8,
    "e_opponent_repeats": 0
   },
   {
@@ -1855,6 +2080,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 27,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -1889,6 +2118,10 @@
    "at_bound": true,
    "balanced": 27,
    "counted": 27,
+   "triple_plays": 80,
+   "triple_rests": 0,
+   "double_plays": 99,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     9,
@@ -1896,8 +2129,8 @@
    ],
    "partner_max": 2,
    "partner_repeats": 5,
-   "opponent_max": 4,
-   "opponent_repeats": 48,
+   "opponent_max": 3,
+   "opponent_repeats": 49,
    "e_opponent_repeats": 0
   },
   {
@@ -1923,6 +2156,10 @@
    "at_bound": true,
    "balanced": 25,
    "counted": 25,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -1930,8 +2167,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 5,
+   "opponent_repeats": 25,
    "e_opponent_repeats": 0
   },
   {
@@ -1957,15 +2194,19 @@
    "at_bound": true,
    "balanced": 25,
    "counted": 25,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
     5
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 2,
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 3,
+   "opponent_repeats": 27,
    "e_opponent_repeats": 0
   },
   {
@@ -1991,6 +2232,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 96,
+   "triple_rests": 0,
+   "double_plays": 108,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -2025,6 +2270,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 18,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -2032,8 +2281,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 7,
    "e_opponent_repeats": 0
   },
   {
@@ -2059,15 +2308,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 54,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     6,
     7
    ],
-   "partner_max": 2,
-   "partner_repeats": 1,
+   "partner_max": 4,
+   "partner_repeats": 3,
    "opponent_max": 2,
-   "opponent_repeats": 12,
+   "opponent_repeats": 19,
    "e_opponent_repeats": 0
   },
   {
@@ -2093,15 +2346,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 25,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 29,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
     6
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
+   "partner_max": 2,
+   "partner_repeats": 2,
    "opponent_max": 5,
-   "opponent_repeats": 13,
+   "opponent_repeats": 18,
    "e_opponent_repeats": 4
   },
   {
@@ -2127,13 +2384,17 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 16,
+   "triple_rests": 0,
+   "double_plays": 63,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     7,
     8
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
+   "partner_max": 2,
+   "partner_repeats": 2,
    "opponent_max": 3,
    "opponent_repeats": 21,
    "e_opponent_repeats": 0
@@ -2161,15 +2422,19 @@
    "at_bound": true,
    "balanced": 25,
    "counted": 25,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
     5
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "partner_max": 2,
+   "partner_repeats": 2,
+   "opponent_max": 5,
+   "opponent_repeats": 22,
    "e_opponent_repeats": 0
   },
   {
@@ -2195,6 +2460,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 27,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -2202,8 +2471,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 3,
+   "opponent_max": 3,
+   "opponent_repeats": 6,
    "e_opponent_repeats": 0
   },
   {
@@ -2229,15 +2498,19 @@
    "at_bound": true,
    "balanced": 26,
    "counted": 26,
+   "triple_plays": 64,
+   "triple_rests": 0,
+   "double_plays": 90,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     8,
     9
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
+   "partner_max": 2,
+   "partner_repeats": 3,
    "opponent_max": 3,
-   "opponent_repeats": 40,
+   "opponent_repeats": 39,
    "e_opponent_repeats": 0
   },
   {
@@ -2263,6 +2536,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 27,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -2271,7 +2548,7 @@
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
-   "opponent_repeats": 2,
+   "opponent_repeats": 3,
    "e_opponent_repeats": 0
   },
   {
@@ -2297,6 +2574,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 96,
+   "triple_rests": 0,
+   "double_plays": 108,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -2331,15 +2612,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 48,
+   "triple_rests": 0,
+   "double_plays": 81,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     8,
     8
    ],
-   "partner_max": 2,
-   "partner_repeats": 1,
+   "partner_max": 1,
+   "partner_repeats": 0,
    "opponent_max": 4,
-   "opponent_repeats": 34,
+   "opponent_repeats": 31,
    "e_opponent_repeats": 0
   },
   {
@@ -2365,15 +2650,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 48,
+   "triple_rests": 0,
+   "double_plays": 81,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     8,
     8
    ],
-   "partner_max": 2,
-   "partner_repeats": 1,
+   "partner_max": 1,
+   "partner_repeats": 0,
    "opponent_max": 3,
-   "opponent_repeats": 32,
+   "opponent_repeats": 31,
    "e_opponent_repeats": 0
   },
   {
@@ -2399,15 +2688,19 @@
    "at_bound": true,
    "balanced": 19,
    "counted": 19,
+   "triple_plays": 16,
+   "triple_rests": 0,
+   "double_plays": 45,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     7,
     8
    ],
-   "partner_max": 2,
-   "partner_repeats": 3,
+   "partner_max": 1,
+   "partner_repeats": 0,
    "opponent_max": 3,
-   "opponent_repeats": 27,
+   "opponent_repeats": 32,
    "e_opponent_repeats": 0
   },
   {
@@ -2433,15 +2726,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 16,
+   "triple_rests": 0,
+   "double_plays": 63,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     7,
     8
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
+   "partner_max": 2,
+   "partner_repeats": 1,
    "opponent_max": 3,
-   "opponent_repeats": 13,
+   "opponent_repeats": 15,
    "e_opponent_repeats": 0
   },
   {
@@ -2467,14 +2764,18 @@
    "at_bound": true,
    "balanced": 20,
    "counted": 13,
+   "triple_plays": 16,
+   "triple_rests": 0,
+   "double_plays": 45,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     7,
     8
    ],
-   "partner_max": 4,
-   "partner_repeats": 4,
-   "opponent_max": 5,
+   "partner_max": 3,
+   "partner_repeats": 6,
+   "opponent_max": 4,
    "opponent_repeats": 36,
    "e_opponent_repeats": 0
   },
@@ -2501,6 +2802,10 @@
    "at_bound": true,
    "balanced": 25,
    "counted": 25,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -2508,8 +2813,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 19,
    "e_opponent_repeats": 0
   },
   {
@@ -2535,6 +2840,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 54,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     6,
@@ -2543,7 +2852,7 @@
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
-   "opponent_repeats": 11,
+   "opponent_repeats": 19,
    "e_opponent_repeats": 0
   },
   {
@@ -2569,6 +2878,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 54,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     6,
@@ -2576,8 +2889,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 11,
+   "opponent_max": 4,
+   "opponent_repeats": 21,
    "e_opponent_repeats": 0
   },
   {
@@ -2603,15 +2916,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 54,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     6,
     7
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 3,
-   "opponent_repeats": 8,
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 2,
+   "opponent_repeats": 17,
    "e_opponent_repeats": 0
   },
   {
@@ -2637,13 +2954,17 @@
    "at_bound": true,
    "balanced": 28,
    "counted": 28,
+   "triple_plays": 64,
+   "triple_rests": 0,
+   "double_plays": 90,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     8,
     9
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
+   "partner_max": 2,
+   "partner_repeats": 1,
    "opponent_max": 4,
    "opponent_repeats": 38,
    "e_opponent_repeats": 0
@@ -2671,15 +2992,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 54,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     6,
     7
    ],
-   "partner_max": 2,
-   "partner_repeats": 1,
-   "opponent_max": 2,
-   "opponent_repeats": 9,
+   "partner_max": 1,
+   "partner_repeats": 0,
+   "opponent_max": 3,
+   "opponent_repeats": 23,
    "e_opponent_repeats": 0
   },
   {
@@ -2705,15 +3030,19 @@
    "at_bound": true,
    "balanced": 23,
    "counted": 23,
+   "triple_plays": 80,
+   "triple_rests": 0,
+   "double_plays": 99,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     9,
     10
    ],
    "partner_max": 2,
-   "partner_repeats": 8,
-   "opponent_max": 4,
-   "opponent_repeats": 45,
+   "partner_repeats": 9,
+   "opponent_max": 3,
+   "opponent_repeats": 43,
    "e_opponent_repeats": 0
   },
   {
@@ -2739,15 +3068,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
     5
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 2,
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 3,
+   "opponent_repeats": 20,
    "e_opponent_repeats": 0
   },
   {
@@ -2773,6 +3106,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 25,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 0,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -2780,8 +3117,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 5,
+   "opponent_max": 5,
+   "opponent_repeats": 25,
    "e_opponent_repeats": 0
   },
   {
@@ -2807,6 +3144,10 @@
    "at_bound": true,
    "balanced": 10,
    "counted": 10,
+   "triple_plays": 64,
+   "triple_rests": 0,
+   "double_plays": 72,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -2841,6 +3182,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 29,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -2849,7 +3194,7 @@
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
-   "opponent_repeats": 6,
+   "opponent_repeats": 9,
    "e_opponent_repeats": 0
   },
   {
@@ -2875,6 +3220,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 20,
+   "triple_plays": 96,
+   "triple_rests": 0,
+   "double_plays": 108,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -2909,15 +3258,19 @@
    "at_bound": true,
    "balanced": 26,
    "counted": 26,
+   "triple_plays": 48,
+   "triple_rests": 0,
+   "double_plays": 81,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     8,
     8
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
+   "partner_max": 2,
+   "partner_repeats": 1,
    "opponent_max": 3,
-   "opponent_repeats": 34,
+   "opponent_repeats": 33,
    "e_opponent_repeats": 0
   },
   {
@@ -2943,6 +3296,10 @@
    "at_bound": true,
    "balanced": 20,
    "counted": 20,
+   "triple_plays": 96,
+   "triple_rests": 0,
+   "double_plays": 108,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -2977,15 +3334,19 @@
    "at_bound": true,
    "balanced": 19,
    "counted": 19,
+   "triple_plays": 16,
+   "triple_rests": 0,
+   "double_plays": 45,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     7,
     8
    ],
-   "partner_max": 5,
-   "partner_repeats": 4,
-   "opponent_max": 4,
-   "opponent_repeats": 30,
+   "partner_max": 4,
+   "partner_repeats": 8,
+   "opponent_max": 6,
+   "opponent_repeats": 34,
    "e_opponent_repeats": 0
   },
   {
@@ -3011,15 +3372,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 25,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 18,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
     6
    ],
-   "partner_max": 2,
-   "partner_repeats": 2,
-   "opponent_max": 4,
-   "opponent_repeats": 7,
+   "partner_max": 4,
+   "partner_repeats": 3,
+   "opponent_max": 5,
+   "opponent_repeats": 12,
    "e_opponent_repeats": 0
   },
   {
@@ -3045,6 +3410,10 @@
    "at_bound": true,
    "balanced": 20,
    "counted": 20,
+   "triple_plays": 64,
+   "triple_rests": 0,
+   "double_plays": 72,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -3079,15 +3448,19 @@
    "at_bound": true,
    "balanced": 26,
    "counted": 22,
+   "triple_plays": 64,
+   "triple_rests": 0,
+   "double_plays": 90,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     8,
     9
    ],
    "partner_max": 2,
-   "partner_repeats": 4,
+   "partner_repeats": 5,
    "opponent_max": 3,
-   "opponent_repeats": 42,
+   "opponent_repeats": 39,
    "e_opponent_repeats": 0
   },
   {
@@ -3113,6 +3486,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 27,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -3120,8 +3497,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 3,
+   "opponent_max": 3,
+   "opponent_repeats": 6,
    "e_opponent_repeats": 0
   },
   {
@@ -3147,6 +3524,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 18,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -3155,7 +3536,7 @@
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
-   "opponent_repeats": 1,
+   "opponent_repeats": 4,
    "e_opponent_repeats": 0
   },
   {
@@ -3181,6 +3562,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 27,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -3189,7 +3574,7 @@
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 3,
-   "opponent_repeats": 4,
+   "opponent_repeats": 5,
    "e_opponent_repeats": 0
   },
   {
@@ -3215,6 +3600,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 27,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -3223,7 +3612,7 @@
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
-   "opponent_repeats": 4,
+   "opponent_repeats": 7,
    "e_opponent_repeats": 0
   },
   {
@@ -3249,6 +3638,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 18,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -3257,7 +3650,7 @@
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
-   "opponent_repeats": 2,
+   "opponent_repeats": 6,
    "e_opponent_repeats": 0
   },
   {
@@ -3283,15 +3676,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 54,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     6,
     7
    ],
-   "partner_max": 2,
-   "partner_repeats": 1,
-   "opponent_max": 2,
-   "opponent_repeats": 11,
+   "partner_max": 3,
+   "partner_repeats": 2,
+   "opponent_max": 4,
+   "opponent_repeats": 18,
    "e_opponent_repeats": 0
   },
   {
@@ -3317,6 +3714,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 27,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -3324,8 +3725,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 4,
-   "opponent_repeats": 7,
+   "opponent_max": 5,
+   "opponent_repeats": 10,
    "e_opponent_repeats": 0
   },
   {
@@ -3351,6 +3752,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 18,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -3359,7 +3764,7 @@
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
-   "opponent_repeats": 1,
+   "opponent_repeats": 5,
    "e_opponent_repeats": 0
   },
   {
@@ -3385,6 +3790,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 18,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -3392,8 +3801,8 @@
    ],
    "partner_max": 1,
    "partner_repeats": 0,
-   "opponent_max": 1,
-   "opponent_repeats": 0,
+   "opponent_max": 2,
+   "opponent_repeats": 3,
    "e_opponent_repeats": 0
   },
   {
@@ -3419,15 +3828,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 64,
+   "triple_rests": 0,
+   "double_plays": 90,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     8,
     9
    ],
    "partner_max": 2,
-   "partner_repeats": 2,
+   "partner_repeats": 1,
    "opponent_max": 3,
-   "opponent_repeats": 38,
+   "opponent_repeats": 40,
    "e_opponent_repeats": 0
   },
   {
@@ -3453,6 +3866,10 @@
    "at_bound": true,
    "balanced": 20,
    "counted": 20,
+   "triple_plays": 96,
+   "triple_rests": 0,
+   "double_plays": 108,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,
@@ -3487,6 +3904,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 18,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -3495,7 +3916,7 @@
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 2,
-   "opponent_repeats": 2,
+   "opponent_repeats": 5,
    "e_opponent_repeats": 0
   },
   {
@@ -3521,15 +3942,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 25,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 27,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
     6
    ],
-   "partner_max": 1,
-   "partner_repeats": 0,
-   "opponent_max": 2,
-   "opponent_repeats": 6,
+   "partner_max": 2,
+   "partner_repeats": 1,
+   "opponent_max": 3,
+   "opponent_repeats": 7,
    "e_opponent_repeats": 0
   },
   {
@@ -3555,6 +3980,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 0,
+   "triple_rests": 0,
+   "double_plays": 27,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     5,
@@ -3563,7 +3992,7 @@
    "partner_max": 1,
    "partner_repeats": 0,
    "opponent_max": 3,
-   "opponent_repeats": 6,
+   "opponent_repeats": 4,
    "e_opponent_repeats": 0
   },
   {
@@ -3589,15 +4018,19 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 23,
+   "triple_plays": 16,
+   "triple_rests": 0,
+   "double_plays": 63,
+   "streak_optimal": true,
    "max_gap": 1,
    "games": [
     7,
     8
    ],
-   "partner_max": 2,
-   "partner_repeats": 1,
+   "partner_max": 1,
+   "partner_repeats": 0,
    "opponent_max": 3,
-   "opponent_repeats": 22,
+   "opponent_repeats": 19,
    "e_opponent_repeats": 0
   },
   {
@@ -3623,6 +4056,10 @@
    "at_bound": true,
    "balanced": 30,
    "counted": 30,
+   "triple_plays": 96,
+   "triple_rests": 0,
+   "double_plays": 108,
+   "streak_optimal": true,
    "max_gap": 0,
    "games": [
     10,

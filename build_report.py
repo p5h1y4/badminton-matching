@@ -24,7 +24,9 @@ assert s["days_at_bound"] == 100 and set(s["causes"]) == {"合計が奇数", "�
 assert rob["all_at_bound"] and rob["same_court_share"] < 0.25 and rob["resamples"] == 1000
 assert s["max_gap"] == 1 and len(daily) == 100
 assert all(sizes[k]["violations"] == 0 for k in (18, 21, 22))
-assert sizes[21]["partner_repeats"] == sizes[24]["partner_repeats"] == 0
+assert s["days_streak_optimal"] == 100 and s["triple_rests"] == 0
+assert all((z["triple_plays"] == 0) == (k >= 18) for k, z in sizes.items()) and sizes[24]["double_plays"] == 0
+assert all(sizes[k]["triple_plays"] == 80 * sizes[k]["days"] * k / 10 for k in (8, 12))
 composition = {int(r["day"]) for r in rows if r["cause"] == "ランク構成"}
 assert len(composition) == 1
 comp = daily[composition.pop() - 1]
@@ -49,8 +51,9 @@ floors = sum(100 * c // sum(actual.values()) for c in actual.values())
 small = {
     "members": s["members"],
     "daily": [{"n": d["size"], "c": d["counts"], "v": d["violations"], "k": d["counted"],
-               "p": d["partner_repeats"], "o": d["opponent_repeats"]} for d in daily],
+               "h": d["triple_plays"], "w": d["double_plays"], "p": d["partner_repeats"], "o": d["opponent_repeats"]} for d in daily],
     "sizes": [{"k": k, "c": actual[k], "N": allocated[k], "t": z["courts"], "b": z["balanced"],
+               "h": z["triple_plays"], "r": z["triple_rests"], "w": z["double_plays"],
                "p": z["partner_repeats"], "g": z["games"]} for k, z in sorted(sizes.items())],
     "patterns": {**s["patterns_counted"], **{k: 0 for k in PATTERNS if k not in s["patterns_counted"]}}}
 compact = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
@@ -60,6 +63,7 @@ values = {
     "AB": s["all_balanced_days"], "VO": s["causes"]["合計が奇数"], "VC": s["causes"]["ランク構成"],
     "CD": comp["day"], "CC": "、".join(f"{r} {n}人" for r, n in comp["counts"].items() if n),
     "PR": s["partner_repeats"], "PRS": sizes[8]["partner_repeats"] + sizes[12]["partner_repeats"],
+    "PR24": f"{sizes[24]['partner_repeats'] / sizes[24]['days']:.1f}",
     "RS": rob["search_seeds"], "RP1": min(rob["partner_repeats"]), "RP2": max(rob["partner_repeats"]),
     "RB": pct(rob["balanced"]["mean"]), "RBL": pct(rob["balanced"]["lo"]), "RBH": pct(rob["balanced"]["hi"]),
     "RC": pct(rob["counted"]["mean"]), "RCL": pct(rob["counted"]["lo"]), "RCH": pct(rob["counted"]["hi"]),

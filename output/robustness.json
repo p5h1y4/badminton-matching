@@ -2,18 +2,18 @@
  "search_seeds": 4,
  "all_at_bound": true,
  "partner_repeats": [
-  278,
-  281,
-  273,
-  273
+  326,
+  324,
+  330,
+  337
  ],
  "opponent_repeats": [
-  2080,
-  2106,
-  2105,
-  2099
+  2651,
+  2616,
+  2630,
+  2638
  ],
- "same_court_share": 0.17927268502381782,
+ "same_court_share": 0.1769633507853403,
  "resamples": 1000,
  "balanced": {
   "mean": 0.9396416666666688,

@@ -27,6 +27,7 @@ for r in rows:
     balanced += diff == 0
     counted += is_counted
 sizes = Counter()
+runs = defaultdict(Counter)  # 参加人数ごとの連続の数
 for day, rounds in days.items():
     everyone = {n for names in rounds.values() for n in names}
     slots = 4 * min(3, len(everyone) // 4)
@@ -37,8 +38,17 @@ for day, rounds in days.items():
         assert len(rounds[k]) == len(set(rounds[k])) == slots
         played.update(rounds[k])
         assert max(played.values()) - min(played.values()) <= 1
+    for n in everyone:
+        line = "".join("o" if n in rounds[k] else "-" for k in range(1, 11))
+        for name, pattern in (("triple_plays", "ooo"), ("triple_rests", "---"), ("double_plays", "oo")):
+            runs[len(everyone)][name] += sum(line.startswith(pattern, i) for i in range(10))
 assert len(days) == 100 and set(sizes) == set(ACTUAL)
 assert all(abs(sizes[k] - 100 * c / 18) < 1 for k, c in ACTUAL.items())
 assert (len(rows), balanced, counted) == tuple(summary["all"][k] for k in ("courts", "balanced", "counted"))
+for k, found in runs.items():
+    for name in ("triple_plays", "triple_rests", "double_plays"):
+        assert found[name] == summary["by_size"][str(k)][name], (k, name)
 print(f"OK: 全 {len(rows)}コート, 均等 {balanced}, カウント対象 {counted}, 均等でない {len(rows) - balanced}")
 print("参加人数ごとの回数", dict(sorted(sizes.items())))
+total = sum(runs.values(), Counter())
+print(f"3連続試合 {total['triple_plays']}回, 3連続休み {total['triple_rests']}回, 2連続試合 {total['double_plays']}回")

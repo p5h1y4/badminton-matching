@@ -25,7 +25,7 @@ def run_day(job):
             score = add(score, evaluate([p.rank for p in a], [p.rank for p in b]))
             courts.append(frozenset((frozenset(p.name for p in a), frozenset(p.name for p in b))))
     bound = unpack(m.outlook.value(0, rank_counts(players)))
-    return (seed, score == bound, sum(n - 1 for n in m.partner.values()),
+    return (seed, score == bound and m.exact and m.budget == 0, sum(n - 1 for n in m.partner.values()),
             sum(n - 1 for n in m.opponent.values()), set(courts), day)
 
 
