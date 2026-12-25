@@ -64,7 +64,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;padding-block:8px}
 <header class="band top">
 <div class="hero"><div><h1>実力が釣り合うダブルスを、1試合ごとに自動で組む</h1>
 <p>練習会で、誰と誰が組み、誰と対戦するかを決める方法です。試合回数の偏りをなくし、両ペアの実力をそろえます。2026年12月の実際の参加人数の分布に合わせ、100回分の開催をシミュレーションしました。</p></div><div id="court"></div></div>
-<div class="figs"><div><b>1<small>試合以内</small></b><span>参加者どうしの試合回数の差<br>全100回、どの時点でも</span></div><div><b>94.4<small>%</small></b><span>両ペアの実力が均等なコート<br>2,880コート中 2,719コート<br>抽選を変えた1,000組の平均は 94.0%</span></div><div><b>91.1<small>%</small></b><span>カウント対象のコート<br>2,880コート中 2,624コート<br>抽選を変えた1,000組の平均は 90.4%</span></div><div><b>72<small>回</small></b><span>すべてのコートが均等だった開催<br>100回中</span></div></div>
+<div class="figs"><div><b>1<small>試合以内</small></b><span>参加者どうしの試合回数の差<br>全100回、どの時点でも</span></div><div><b>94.4<small>%</small></b><span>両ペアの実力が均等なコート<br>2,880コート中 2,719コート<br>抽選を変えた1,000組の平均は 94.0%</span></div><div><b>91.1<small>%</small></b><span>カウント対象のコート<br>2,880コート中 2,624コート<br>抽選を変えた1,000組の平均は 90.4%</span></div><div><b>72<small>回</small></b><span>すべてのコートで実力が均等だった開催<br>100回中</span></div></div>
 </header>
 <main>
 <section class="band"><h2>組合せの決め方</h2>
@@ -77,7 +77,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;padding-block:8px}
 </section>
 
 <section class="band alt"><h2>「良い組合せ」の選び方</h2>
-<div class="two"><div><p>候補を次の順番で比べます。上の項目が同点のときだけ、下の項目を見ます。</p><ol class="prio"><li><div><b>均等でないコートが少ない</b><span>両ペアの実力値の合計が違うコートを減らす</span></div></li><li><div><b>実力の差が小さい</b><span>均等にできないコートでも、差をできるだけ縮める</span></div></li><li><div><b>カウント対象のコートが多い</b><span>試合レベルの均等化のため、なるべくEの人を同じコートに入れる</span></div></li><li><div><b>同じ顔ぶれが少ない</b><span>その回ですでに組んだ人、対戦した人を避ける</span></div></li></ol></div>
+<div class="two"><div><p>候補を次の順番で比べます。上の項目が同点のときだけ、下の項目を見ます。</p><ol class="prio"><li><div><b>実力が均等でないコートが少ない</b><span>両ペアの実力値の合計が違うコートを減らす</span></div></li><li><div><b>実力の差が小さい</b><span>均等にできないコートでも、差をできるだけ縮める</span></div></li><li><div><b>カウント対象のコートが多い</b><span>試合レベルの均等化のため、なるべくEの人を同じコートに入れる</span></div></li><li><div><b>同じ顔ぶれが少ない</b><span>その回ですでに組んだ人、対戦した人を避ける</span></div></li></ol></div>
 <div><h3>計算の例</h3><div id="calc"></div><p class="sumup" id="calct"></p>
 <h3 style="margin-top:26px">1試合ずつ決めても、結果は悪くならない</h3><p>1から3番目の項目は、10試合をまとめて決めた場合の最も良い値と、100回の開催すべてで一致しました。試合の勝敗は計算に使わないため、試合が終わればすぐ次を決められます。</p></div></div>
 </section>
@@ -85,9 +85,9 @@ summary{cursor:pointer;font-weight:700;min-height:44px;padding-block:8px}
 <section class="band" id="model"><h2>数理モデル</h2>
 <p>組合せの決定を、辞書式の優先順位を持つ組合せ最適化問題として定式化します。</p>
 <div class="fx"><div><h3>記号と制約</h3><div class="f"><var>P</var>：参加者の集合、|<var>P</var>| = <var>n</var><br><var>C</var> = min(3, ⌊<var>n</var>/4⌋)：コート数<br><var>s</var><sub>i</sub> ∈ {0, 1, 2, 3, 4}：選手 <var>i</var> の実力値<br><var>g</var><sub>i</sub>(<var>t</var>)：<var>t</var>試合目終了時の出場回数<br>max<sub>i</sub> <var>g</var><sub>i</sub>(<var>t</var>) − min<sub>i</sub> <var>g</var><sub>i</sub>(<var>t</var>) ≤ 1　（∀<var>t</var>）</div></div><div><p>出場回数の条件は、最小化の対象ではなく、必ず守る制約です。出場回数が最も少ない人の集合を <var>L</var> とすると、この制約から、次の試合に出られる人は次のように決まります。</p><ul><li>|<var>L</var>| ≥ 4<var>C</var> のとき：<var>L</var> の中から 4<var>C</var> 人を選ぶ</li><li>|<var>L</var>| &lt; 4<var>C</var> のとき：<var>L</var> は全員出場し、不足分を残りの人から選ぶ</li></ul></div></div>
-<div class="fx"><div><h3>コートごとの評価値</h3><div class="f"><var>d</var><sub>c</sub> = |(<var>s</var><sub>1</sub> + <var>s</var><sub>2</sub>) − (<var>s</var><sub>3</sub> + <var>s</var><sub>4</sub>)|<br><var>v</var><sub>c</sub> = 1[<var>d</var><sub>c</sub> &gt; 0]<br><var>u</var><sub>c</sub> = 1[<var>d</var><sub>c</sub> &gt; 0 または Eの人がいる]<br><var>r</var><sub>c</sub> = 2<var>p</var><sub>c</sub> + <var>q</var><sub>c</sub></div></div><div><p>コート <var>c</var> のペアを (1, 2) と (3, 4) とします。1[·] は指示関数です。</p><ul><li><var>d</var><sub>c</sub>：両ペアの実力差</li><li><var>v</var><sub>c</sub>：均等でないコート</li><li><var>u</var><sub>c</sub>：カウント対象外のコート</li><li><var>r</var><sub>c</sub>：顔ぶれの重複。<var>p</var><sub>c</sub> は同じペアがその回ですでに組んだ回数、<var>q</var><sub>c</sub> は同じ相手とその回ですでに対戦した回数の合計</li></ul><p class="eg" id="e1"></p></div></div>
+<div class="fx"><div><h3>コートごとの評価値</h3><div class="f"><var>d</var><sub>c</sub> = |(<var>s</var><sub>1</sub> + <var>s</var><sub>2</sub>) − (<var>s</var><sub>3</sub> + <var>s</var><sub>4</sub>)|<br><var>v</var><sub>c</sub> = 1[<var>d</var><sub>c</sub> &gt; 0]<br><var>u</var><sub>c</sub> = 1[<var>d</var><sub>c</sub> &gt; 0 または Eの人がいる]<br><var>r</var><sub>c</sub> = 2<var>p</var><sub>c</sub> + <var>q</var><sub>c</sub></div></div><div><p>コート <var>c</var> のペアを (1, 2) と (3, 4) とします。1[·] は指示関数です。</p><ul><li><var>d</var><sub>c</sub>：両ペアの実力差</li><li><var>v</var><sub>c</sub>：実力が均等でないコート</li><li><var>u</var><sub>c</sub>：カウント対象外のコート</li><li><var>r</var><sub>c</sub>：顔ぶれの重複。<var>p</var><sub>c</sub> は同じペアがその回ですでに組んだ回数、<var>q</var><sub>c</sub> は同じ相手とその回ですでに対戦した回数の合計</li></ul><p class="eg" id="e1"></p></div></div>
 <div class="fx"><div><h3>目的関数</h3><div class="f">lex min (Σ<var>v</var><sub>c</sub>, Σ<var>d</var><sub>c</sub>, Σ<var>u</var><sub>c</sub>, Σ<var>r</var><sub>c</sub>)</div><p class="note">最初の3項目の和は、10試合の全コートについてとる。Σ<var>r</var><sub>c</sub> は、これから決める試合のコートについてとる（24人のときは、次の試合までの2試合分）。</p></div><div><p>4つの値を重み付きで足し合わせず、優先順位の高い順に比べます（辞書式順序）。上位の値が1でも小さければ、下位の値がどれだけ悪くても、そちらを選びます。</p>
-<div class="scroll"><table class="cmp"><thead><tr><th>優先順位と指標</th><th>候補1</th><th>候補2</th><th>判定</th></tr></thead><tbody><tr><td>1　均等でないコート数　Σ<var>v</var><sub>c</sub></td><td>1</td><td>1</td><td>同点、次へ</td></tr><tr><td>2　実力差の合計　Σ<var>d</var><sub>c</sub></td><td>1</td><td>1</td><td>同点、次へ</td></tr><tr class="hit"><td>3　カウント対象外の数　Σ<var>u</var><sub>c</sub></td><td>1</td><td>2</td><td>候補1に決定</td></tr><tr class="off"><td>4　顔ぶれの重複　Σ<var>r</var><sub>c</sub></td><td>4</td><td>0</td><td>比べない</td></tr></tbody></table></div><p class="note">説明用の数値例</p></div></div>
+<div class="scroll"><table class="cmp"><thead><tr><th>優先順位と指標</th><th>候補1</th><th>候補2</th><th>判定</th></tr></thead><tbody><tr><td>1　実力が均等でないコート数　Σ<var>v</var><sub>c</sub></td><td>1</td><td>1</td><td>同点、次へ</td></tr><tr><td>2　実力差の合計　Σ<var>d</var><sub>c</sub></td><td>1</td><td>1</td><td>同点、次へ</td></tr><tr class="hit"><td>3　カウント対象外の数　Σ<var>u</var><sub>c</sub></td><td>1</td><td>2</td><td>候補1に決定</td></tr><tr class="off"><td>4　顔ぶれの重複　Σ<var>r</var><sub>c</sub></td><td>4</td><td>0</td><td>比べない</td></tr></tbody></table></div><p class="note">説明用の数値例</p></div></div>
 <div class="fx"><div><h3>解き方</h3><div class="f"><var>V</var><sub>t</sub>(<var>ℓ</var>) = lex min<sub><var>x</var> ∈ <var>F</var>(<var>ℓ</var>)</sub> { <var>f</var>(<var>x</var>) + <var>V</var><sub>t+1</sub>(<var>ℓ</var>′) }<br><var>V</var><sub>10</sub>(·) = (0, 0, 0)</div><p class="note"><var>ℓ</var>：出場回数が最も少ない人のランク別人数、<var>x</var>：次の試合に出る人のランク別人数、<var>F</var>(<var>ℓ</var>)：制約を満たす <var>x</var> の全体、<var>f</var>(<var>x</var>)：その試合の (Σ<var>v</var>, Σ<var>d</var>, Σ<var>u</var>) の最小値、<var>ℓ</var>′：試合後の <var>ℓ</var></p></div><div><p><var>V</var><sub>t</sub>(<var>ℓ</var>) は、<var>t</var>試合目が終わった時点から見た、残りの試合全体での上位3項目の最小値です。式は、次の関係を表します。</p><p class="eg">残り全体の最小値 = 「次の1試合の値 + その後の最小値」を最も小さくしたもの</p><p>10試合目の後には試合が残っていないので、<var>V</var><sub>10</sub> = (0, 0, 0) です。ここから <var>V</var><sub>9</sub>、<var>V</var><sub>8</sub>、…、<var>V</var><sub>0</sub> と、最後の試合から逆向きに計算します。次の1試合だけを見れば良くても、後の試合で不利になる選び方は、これで避けられます。このように、残り全体の最小値を次の1回とその後に分けて表す式を<b>ベルマン方程式</b>、逆向きに順に解く方法を<b>動的計画法</b>と呼びます。</p><h3>計算の手順</h3><ol><li><b>上位3項目の最小値（動的計画法）。</b><var>v</var>、<var>d</var>、<var>u</var> はランクだけで決まるため、選手をランク別の人数に集約し、上の式で最後の試合までの最小値を厳密に求める。</li><li><b>選手の割り当て（多スタート局所探索）。</b>最小値を達成する出場者とコート分けから出発し、選手2人の入替えで Σ<var>r</var><sub>c</sub> を減らす。上位3項目が悪くなる入替えは行わない。初期解を変えて最大60回試し、最も良い案に確定する。</li><li><b>出場者が1通りに決まる場合（全列挙）。</b>コートへの分け方（12人なら5,775通り）と、各コートのペア分け3通りをすべて調べる。</li></ol></div></div></section>
 
 <section class="band alt"><h2>モデルの学術的な位置づけ</h2>
@@ -106,23 +106,23 @@ summary{cursor:pointer;font-weight:700;min-height:44px;padding-block:8px}
 
 <section class="band"><h2>100回分の結果</h2><p>回を選ぶと、その回のコート割と、参加者ごとの試合数を表示します。</p>
 <div class="grid" id="days" role="group" aria-label="表示する回を選ぶ"></div>
-<div class="key"><span style="--c:#2f7fc4">すべてのコートが均等な回</span><span style="--c:#c94f1f">均等でないコートがある回</span><span class="dt">Eの人が参加した回</span></div>
+<div class="key"><span style="--c:#2f7fc4">すべてのコートで実力が均等な回</span><span style="--c:#c94f1f">実力が均等でないコートがある回</span><span class="dt">Eの人が参加した回</span></div>
 <h2 id="dt" aria-live="polite"></h2><p id="di"></p><div class="day"><div><div class="rounds" id="rounds"></div>
-<div class="key"><span style="--c:var(--ok)">均等・カウント対象</span><span style="--c:var(--e)">均等だがEの人がいるため対象外</span><span style="--c:var(--bad)">均等でない</span><div>( ) 内 = 選手の実力値</div><div>中央 = ペアごとの実力値の合計（= は均等、≠ は均等でない）</div></div></div>
+<div class="key"><span style="--c:var(--ok)">均等・カウント対象</span><span style="--c:var(--e)">均等だがEの人がいるため対象外</span><span style="--c:var(--bad)">実力が均等でない</span><div>( ) 内 = 選手の実力値</div><div>中央 = ペアごとの実力値の合計（= は均等、≠ は均等でない）</div></div></div>
 <div><h3 id="pt"></h3><div class="scroll" tabindex="0" role="region" aria-label="参加者ごとの試合数"><table id="plays"></table></div>
 <div class="key"><span style="--c:var(--ok)">その試合に出場</span><div>色なし = 休み</div><div>数字 = その試合が終わった時点で、何試合出たか</div></div></div></div></section>
 
 <section class="band alt"><h2>参加人数によって、均等にしやすさが変わる</h2>
-<div class="two"><div><p>18人、21人、22人の回では、すべてのコートが均等でした。休む人を選べるので、出場する人の実力値の合計を調整できるためです。均等でない161コートの理由は、次の2つです。</p><h3>出場する人の実力値の合計が奇数（151コート）</h3><p>均等なコートでは、4人の実力値の合計が必ず偶数です。出場する人全員の合計が奇数なら、少なくとも1コートは均等にできません。</p><p>8人と12人の回は、毎試合、全員が出場します。24人の回は、2試合ごとに全員が1回ずつ出場します。どちらも出場する人を調整する余地がなく、合計が奇数になると避けられません。</p><h3>ランクの組が釣り合わない（10コート）</h3><p>76回目は、8人の内訳がA 4人、B 3人、D 1人でした。毎試合、全員が出場しますが、2コートとも均等にする分け方はありません。最も良い分け方でも、1コートで差が2になります。</p></div>
-<div><h3>参加人数別の、均等なコートの割合</h3><div class="mem wide" id="bysize"></div><p class="note" style="margin-top:12px">( ) 内は開催回数。均等でないコートの数は、どの回も、それ以上減らせない最低数です。</p></div></div></section>
+<div class="two"><div><p>18人、21人、22人の回では、すべてのコートで実力が均等でした。休む人を選べるので、出場する人の実力値の合計を調整できるためです。実力が均等でない161コートの理由は、次の2つです。</p><h3>出場する人の実力値の合計が奇数（151コート）</h3><p>均等なコートでは、4人の実力値の合計が必ず偶数です。出場する人全員の合計が奇数なら、少なくとも1コートは均等にできません。</p><p>8人と12人の回は、毎試合、全員が出場します。24人の回は、2試合ごとに全員が1回ずつ出場します。どちらも出場する人を調整する余地がなく、合計が奇数になると避けられません。</p><h3>ランクの組が釣り合わない（10コート）</h3><p>76回目は、8人の内訳がA 4人、B 3人、D 1人でした。毎試合、全員が出場しますが、2コートとも均等にする分け方はありません。最も良い分け方でも、1コートで差が2になります。</p></div>
+<div><h3>参加人数別の、均等なコートの割合</h3><div class="mem wide" id="bysize"></div><p class="note" style="margin-top:12px">( ) 内は開催回数。実力が均等でないコートの数は、どの回も、それ以上減らせない最低数です。</p></div></div></section>
 
 <section class="band"><h2>カウント対象になる組合せ</h2><p>Eの人がいない均等なコートを「カウント対象」とします。ランクの組合せは13通りあり、内訳は次のとおりです。</p><p class="note">カウント対象 2,624コートの内訳</p><div class="pats" id="pats"></div></section>
 
 <section class="band alt"><h2>参加人数が少ない回では、同じ顔ぶれが増える</h2>
 <div class="two"><div><p>同じ人と再びペアになった回数は、100回の開催で合計274回でした。このうち203回は、8人と12人の回で起きています。</p><p>8人の回では全員が10試合に出ますが、ペアになれる相手は7人しかいません。1人につき少なくとも3回は、同じ人と再び組むことになります。</p><p>21人と24人の回では、同じ人と再びペアになった例はありませんでした。</p></div><div><h3>1回の開催あたり、再びペアになった回数（平均）</h3><div class="mem wide" id="repeats"></div></div></div></section>
 
-<section class="band"><h2>均等でないコートの記録</h2><p>161コートすべてを記録しています。コートごとに、選手、実力値の合計、原因を一覧にしています。</p>
-<details><summary>均等でないコートの一覧（161コート）</summary><div class="scroll log"><table><thead><tr><th>開催</th><th>試合</th><th>コート</th><th>ペア1</th><th>ペア2</th><th>実力値の合計</th><th>原因</th></tr></thead><tbody id="log"></tbody></table></div></details>
+<section class="band"><h2>実力が均等でないコートの記録</h2><p>161コートすべてを記録しています。コートごとに、選手、実力値の合計、原因を一覧にしています。</p>
+<details><summary>実力が均等でないコートの一覧（161コート）</summary><div class="scroll log"><table><thead><tr><th>開催</th><th>試合</th><th>コート</th><th>ペア1</th><th>ペア2</th><th>実力値の合計</th><th>原因</th></tr></thead><tbody id="log"></tbody></table></div></details>
 <details><summary>開催ごとの集計（100回）</summary><div class="scroll log"><table><thead><tr><th>開催</th><th>参加人数</th><th>内訳（A・B・C・D・E）</th><th>コート数の合計</th><th>均等でない</th><th>カウント対象</th><th>再ペア</th><th>再対戦</th></tr></thead><tbody id="daily"></tbody></table></div></details></section>
 
 <section class="band alt"><h2>この結果の範囲と、今後の課題</h2><div class="two"><div><h3>この結果の範囲</h3><ul><li>1回の開催を10試合、最大3コートに固定した結果です。途中参加や早退は想定していません。</li><li>参加人数の分布は、2026年12月の18回に基づきます。開催前の回を含む集計時点の人数で、他の月にも当てはまるとは限りません。</li><li>参加者の抽選は1種類の乱数（シード値 2026）によるもので、割合は抽選によって変わります。</li><li>A1とA2のように、同じ文字のランク内にある実力差は反映していません。</li></ul></div>
@@ -161,7 +161,7 @@ $('calct').innerHTML=`ペア1：${eq(H.slice(0,2))}<br>ペア2：${eq(H.slice(2)
 const pt=(n,x,y)=>`<circle cx="${x}" cy="${y}" r="27" fill="#fff"/><text x="${x}" y="${y+8}" font-size="23" font-weight="900" fill="#0f4c81">${V[n[0]]}</text><text x="${x}" y="${y+48}" font-size="17" font-weight="700" fill="#fff">${san(n)}</text>`;
 $('court').innerHTML=`<svg viewBox="0 0 560 330" role="img" aria-label="コートの例。${san(H[0])}と${san(H[1])}のペアと、${san(H[2])}と${san(H[3])}のペア。実力値の合計はどちらも5" text-anchor="middle" font-family="inherit"><rect x="4" y="4" width="552" height="262" fill="#2f7fc4"/><g fill="none" stroke="#fff" stroke-width="3"><rect x="4" y="4" width="552" height="262"/><path d="M4 26H556M4 244H556M36 4V266M524 4V266M196 4V266M364 4V266M4 135H196M364 135H556"/></g><path d="M280 0V270" stroke="#fff" stroke-width="7" stroke-dasharray="3 3"/>${pt(H[0],116,64)}${pt(H[1],116,180)}${pt(H[2],444,64)}${pt(H[3],444,180)}<g font-size="21" font-weight="700" fill="#fff"><text x="116" y="306">実力値の合計 ${sum(H[0],H[1])}</text><text x="280" y="306">=</text><text x="444" y="306">実力値の合計 ${sum(H[2],H[3])}</text></g></svg>`;
 // 100回分の結果
-$('days').innerHTML=S.daily.map((d,i)=>`<button id="day-${i+1}" class="${d.v?'odd':''}" data-i="${i}" aria-pressed="false" aria-label="${i+1}回目 参加者${d.n}人、均等でないコート${d.v}コート、E ${d.c.E}人" data-tip="${i+1}回目：参加者 ${d.n}人、均等でない ${d.v}コート、カウント対象 ${d.k}コート（全${M[i].length}コート）">${i+1}<small>回目</small><small>${d.n}人</small>${d.c.E?'<i></i>':''}</button>`).join('');
+$('days').innerHTML=S.daily.map((d,i)=>`<button id="day-${i+1}" class="${d.v?'odd':''}" data-i="${i}" aria-pressed="false" aria-label="${i+1}回目 参加者${d.n}人、実力が均等でないコート${d.v}コート、E ${d.c.E}人" data-tip="${i+1}回目：参加者 ${d.n}人、実力が均等でない ${d.v}コート、カウント対象 ${d.k}コート（全${M[i].length}コート）">${i+1}<small>回目</small><small>${d.n}人</small>${d.c.E?'<i></i>':''}</button>`).join('');
 // 参加者ごとに、1〜10試合目の終了時点での累計試合数を数える
 function plays(i){const C=M[i].length/10,R=ten.map(r=>new Set(M[i].slice(r*C,r*C+C).flat())),names=people(M[i]);
 const T=names.map(n=>{let c=0;return R.map(s=>c+=s.has(n))});
@@ -171,7 +171,7 @@ function show(i){const d=S.daily[i];
 document.querySelectorAll('#days button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
 $('dt').textContent=`${i+1}回目のコート割と試合数（参加者${d.n}人）`;
 const C=M[i].length/10;
-$('di').textContent=`参加者はA ${d.c.A}人、B ${d.c.B}人、C ${d.c.C}人、D ${d.c.D}人、E ${d.c.E}人。${C}コートで10試合、全${M[i].length}コートのうち、均等でないコートは${d.v}コート、カウント対象は${d.k}コートです。`;
+$('di').textContent=`参加者はA ${d.c.A}人、B ${d.c.B}人、C ${d.c.C}人、D ${d.c.D}人、E ${d.c.E}人。${C}コートで10試合、全${M[i].length}コートのうち、実力が均等でないコートは${d.v}コート、カウント対象は${d.k}コートです。`;
 $('pt').textContent=`参加者${d.n}人の試合数（単位：試合）`;
 $('rounds').innerHTML=ten.map(r=>`<div><h3>${r+1}試合目</h3>${M[i].slice(r*C,r*C+C).map(c=>court(c)).join('')}</div>`).join('');plays(i)}
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
