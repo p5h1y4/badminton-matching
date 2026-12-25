@@ -1,0 +1,6 @@
+# 個人用の設定と作業中の控えは公開しない
+CLAUDE.md
+.claude/
+backup/
+__pycache__/
+.DS_Store
