@@ -3,8 +3,10 @@ import unittest
 from functools import lru_cache
 from itertools import combinations, combinations_with_replacement
 
-from matching import (RANKS, SPLITS, DayMatcher, Outlook, Player, Schedule, Streaks, add, evaluate,
-                      next_streak, optimum, pack, rank_counts, streak_cost, unpack)
+import benchmark
+from benchmark import Schedule, Streaks, best_possible
+from matching import (GAMMA, RANKS, SPLITS, DayMatcher, Outlook, Player, add, evaluate, next_streak,
+                      optimum, pack, rank_counts, solve, unpack)
 from simulate import ACTUAL, allocate
 
 COUNTED = {"AA-AA", "AB-AB", "AC-AC", "AC-BB", "AD-BC", "AD-AD", "BB-BB", "BC-BC", "BD-CC", "BD-BD",
@@ -47,9 +49,11 @@ class Tests(unittest.TestCase):
                 ranks = tuple(rng.choice(RANKS) for _ in range(n))
                 self.assertEqual(optimum(tuple(ranks.count(r) for r in RANKS)), brute(ranks), ranks)
 
-    def check_day(self, players, rounds=10, exact=True):
-        m = DayMatcher(players, random.Random(3), rounds)
-        bound = unpack(m.outlook.value(0, rank_counts(players)))
+    def check_day(self, players, rounds=10):
+        m = DayMatcher(players, random.Random(3))
+        counts = rank_counts(players)
+        known = benchmark.Outlook(counts, rounds)
+        bound = unpack(known.value(0, counts))
         score, slots = (0, 0, 0), 4 * min(3, len(players) // 4)
         for _ in range(rounds):
             courts = m.next_round()
@@ -59,19 +63,13 @@ class Tests(unittest.TestCase):
             for a, b in courts:
                 score = add(score, evaluate([p.rank for p in a], [p.rank for p in b]))
         self.assertEqual(score, bound)
-        self.assertEqual(m.exact, exact)
-        if exact:
-            self.assertEqual(m.budget, 0)  # 連続の数も、最初に求めた最小値と一致する
-        else:
-            self.assertEqual(m.triple_plays + m.triple_rests, 0)
         return bound
 
     def test_every_size_from_4_to_24(self):
         rng = random.Random(5)
         for n in range(4, 25):
             ranks = [rng.choice("AAAABBBCCCDE") for _ in range(n)]
-            # 23人中5人がEの構成だけは、厳密計算を打ち切って近似に切り替わる
-            self.check_day([Player(f"{r}_{i}", r) for i, r in enumerate(ranks)], exact=n != 23)
+            self.check_day([Player(f"{r}_{i}", r) for i, r in enumerate(ranks)])
 
     def test_outlook_matches_brute_force(self):
         """試合回数の差1以内を満たす全出場パターンを人単位で総当たりし、最小値を比べる。"""
@@ -95,7 +93,7 @@ class Tests(unittest.TestCase):
                     return min(results)
 
                 counts = tuple(ranks.count(r) for r in RANKS)
-                self.assertEqual(unpack(Outlook(counts, rounds).value(0, counts)),
+                self.assertEqual(unpack(benchmark.Outlook(counts, rounds).value(0, counts)),
                                  best(0, (0,) * n), (n, ranks))
 
     def test_schedule_matches_brute_force(self):
@@ -116,7 +114,8 @@ class Tests(unittest.TestCase):
                         if max(after) - min(after) <= 1:
                             team = tuple(ranks[i] for i in on)
                             here = pack(optimum(tuple(team.count(r) for r in RANKS)))
-                            cost = sum(streak_cost(s, i in on) for i, s in enumerate(streaks))
+                            cost = sum(1000000 * (s == 2 if i in on else s == -2) + (i in on and s >= 1)
+                                       for i, s in enumerate(streaks))
                             low = min(after)
                             nxt = best(t + 1, tuple(c - low for c in after),
                                        tuple(next_streak(s, i in on) for i, s in enumerate(streaks)))
@@ -124,10 +123,40 @@ class Tests(unittest.TestCase):
                     return min(results)
 
                 counts = tuple(ranks.count(r) for r in RANKS)
-                outlook = Outlook(counts, rounds)
+                outlook = benchmark.Outlook(counts, rounds)
                 self.assertEqual((outlook.value(0, counts),
                                   Schedule(outlook, Streaks(n, rounds)).minimum()),
                                  best(0, (0,) * n, (0,) * n), (n, ranks))
+
+    def test_discounted_value_matches_long_sum(self):
+        """V が、300試合先まで割り引いて足した値の最小値と一致する。"""
+        rng = random.Random(6)
+        for n in (5, 7, 9, 14, 18):
+            counts = rank_counts([Player(str(i), rng.choice(RANKS)) for i in range(n)])
+            outlook = Outlook(counts)
+            value = {s: (0, 0, 0) for s in outlook.value}
+            table = {s: {(optimum(p), nxt) for p, nxt in outlook.options(s)} for s in value}
+            for _ in range(300):
+                value = {s: min(tuple(round(a + GAMMA * b, 11) for a, b in zip(f, value[nxt]))
+                                for f, nxt in table[s]) for s in table}
+            for s in value:
+                for a, b in zip(value[s], outlook.value[s]):
+                    self.assertAlmostEqual(a, b, places=4)
+
+    def test_solve_prefers_later_gain(self):
+        """目先の値が同じなら、後の試合で得をするほうを選ぶ。"""
+        graph = {"a": [((0,), "b"), ((0,), "c")], "b": [((1,), "b")], "c": [((0,), "c")]}
+        self.assertEqual(solve("a", graph.get)["a"], (0,))
+
+    def test_every_stop_is_best(self):
+        """試合数を知らなくても、どこで終わっても最良値になる例。"""
+        players = squad(A=8, B=5, C=4, D=1)
+        m, score = DayMatcher(players, random.Random(2)), (0, 0, 0)
+        for k in range(1, 13):
+            for a, b in m.next_round():
+                score = add(score, evaluate([p.rank for p in a], [p.rank for p in b]))
+            self.assertEqual((*score, m.triple_plays + m.triple_rests, m.double_plays),
+                             best_possible(rank_counts(players), k))
 
     def test_24_people_never_play_twice_in_a_row(self):
         m = DayMatcher(squad(A=8, B=7, C=5, D=3, E=1), random.Random(1))

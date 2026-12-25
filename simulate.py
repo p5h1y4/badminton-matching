@@ -7,7 +7,8 @@ from itertools import combinations
 from multiprocessing import Pool
 from pathlib import Path
 
-from matching import STRENGTH, DayMatcher, Player, evaluate, rank_counts, unpack
+from benchmark import best_possible
+from matching import STRENGTH, DayMatcher, Player, evaluate, rank_counts
 
 SEED = 2026
 DAYS = 100  # 開催回数
@@ -68,11 +69,10 @@ def assign_causes(rows):
 def simulate_day(job):
     day, players = job
     rng = random.Random(f"{SEED}-{day}")  # 日ごとに独立。並列でも結果は変わらない
-    matcher = DayMatcher(players, rng, ROUNDS)
+    matcher = DayMatcher(players, rng)  # 何試合行うかは伝えない
     counts = rank_counts(players)
     total = sum(STRENGTH[p.rank] for p in players)
-    bound = list(unpack(matcher.outlook.value(0, counts)))
-    rows, max_gap = [], 0
+    rows, max_gap, stops = [], 0, []
     for rnd in range(1, ROUNDS + 1):
         for court, (p1, p2) in enumerate(matcher.next_round(), 1):
             r1, r2 = [p.rank for p in p1], [p.rank for p in p2]
@@ -85,18 +85,21 @@ def simulate_day(job):
                 "diff": d, "balanced": 1 - v, "counted": 1 - u, "cause": ""})
         played = matcher.played.values()
         max_gap = max(max_gap, max(played) - min(played))
+        # この試合で終わった場合の値と、その試合数を最初から知っていた場合の最良値
+        stops.append({"actual": [sum(1 - r["balanced"] for r in rows), sum(r["diff"] for r in rows),
+                                 sum(1 - r["counted"] for r in rows),
+                                 matcher.triple_plays + matcher.triple_rests, matcher.double_plays],
+                      "best": best_possible(counts, rnd)})
     for rnd in range(1, ROUNDS + 1):
         assign_causes([r for r in rows if r["round"] == rnd])
-    actual = [sum(1 - r["balanced"] for r in rows), sum(r["diff"] for r in rows),
-              sum(1 - r["counted"] for r in rows)]
+    actual = stops[-1]["actual"]
     info = {
         "day": day, "size": len(players), "courts": len(rows), "counts": dict(zip("ABCDE", counts)), "total": total,
         "violations": actual[0], "diff_sum": actual[1], "uncounted": actual[2],
-        "bound": bound, "at_bound": actual == bound,
+        "stops": stops, "stops_at_best": [s["actual"] == list(s["best"]) for s in stops],
         "balanced": len(rows) - actual[0], "counted": len(rows) - actual[2],
         "triple_plays": matcher.triple_plays, "triple_rests": matcher.triple_rests,
         "double_plays": matcher.double_plays,
-        "streak_optimal": matcher.exact and matcher.budget == 0,
         "max_gap": max_gap, "games": [min(matcher.played.values()), max(matcher.played.values())],
         "partner_max": max(matcher.partner.values()),
         "partner_repeats": sum(n - 1 for n in matcher.partner.values()),
@@ -125,10 +128,11 @@ def summarize(rows, days):
                                   max(d["games"][1] for d in days if d["size"] == k)]}
                     for k in ACTUAL},
         "e_days": group([d for d in days if d["counts"]["E"]]),
-        "bound_violations": sum(d["bound"][0] for d in days),
-        "bound_uncounted": sum(d["bound"][2] for d in days),
-        "days_at_bound": sum(d["at_bound"] for d in days),
-        "days_streak_optimal": sum(d["streak_optimal"] for d in days),
+        "by_stop": [{"rounds": k + 1, "courts": sum(d["courts"] for d in days) * (k + 1) // ROUNDS,
+                     "violations": sum(d["stops"][k]["actual"][0] for d in days),
+                     "best_violations": sum(d["stops"][k]["best"][0] for d in days),
+                     "triples": sum(d["stops"][k]["actual"][3] for d in days),
+                     "days_at_best": sum(d["stops_at_best"][k] for d in days)} for k in range(ROUNDS)],
         "triple_plays": sum(d["triple_plays"] for d in days),
         "triple_rests": sum(d["triple_rests"] for d in days),
         "double_plays": sum(d["double_plays"] for d in days),

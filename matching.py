@@ -7,8 +7,8 @@
   4. 連続を避ける(3回連続の試合と3回連続の休みの合計 → 2回連続の試合、の順に最小化)
   5. 同じ日に同じ人と組む・対戦する重複を減らす
 
-ルール1〜4は1回の開催(10試合)全体で厳密に最適。ルール5は近似。
-ただしルール4は、計算量が多すぎる参加者構成では近似に切り替える(NODE_LIMIT)。
+残り試合数を使わない。先の試合は「行われる確率」GAMMA で割り引いて見込むので、何試合で終わってもよい。
+ルール1〜3は割引付きの合計を厳密に最小化する。ルール4は10試合先まで調べる近似、ルール5は次の1試合だけの近似。
 参加者は4人以上なら何人でもよい。コート数は min(3, 参加者数 ÷ 4 の切り捨て)。
 """
 from collections import defaultdict
@@ -24,7 +24,10 @@ PLAYERS_PER_COURT = 4
 PARTNER_WEIGHT = 2   # 同じ人と再び組むことの重み(仮の値)
 OPPONENT_WEIGHT = 1  # 同じ人と再び対戦することの重み(仮の値)
 RESTARTS = 60        # 局所探索のやり直し回数
-NODE_LIMIT = 20000   # 連続の数の厳密計算を打ち切る探索回数(超えたら下限による近似に切り替える)
+GAMMA = 0.9          # 次の試合が行われる確率(平均10試合にあたる)
+HORIZON = 10         # 連続の数を、ランクも含めて何試合先まで調べるか
+NODE_LIMIT = 5000    # 上の探索を打ち切る回数(超えたら、それより浅い結果を使う)
+EXCESS_EPS = 1e-3    # 連続の数の超過分を比べるときの誤差
 
 SPLITS = (((0, 1), (2, 3)), ((0, 2), (1, 3)), ((0, 3), (1, 2)))
 
@@ -94,10 +97,61 @@ def sample_optimal_template(counts, rng):
     return courts
 
 
-# ---------- 手順1: その回の最後まで見通す動的計画法(厳密解) ----------
+# ---------- 残り試合数を使わない見通し(割引付きのベルマン方程式) ----------
 #
-# 試合回数の差を1以内に保つと、出場できる人は「出場回数が少ない人」からに限られる。
-# 少ない人(low)のランク別人数だけを状態として、残り全試合の最小値を求める。
+# V(状態) = min { 次の1試合の値 + GAMMA × V(次の状態) }
+# GAMMA は、次の試合が行われる確率。試合数を決めなくても、先の試合の影響を見込める。
+
+EPS = 1e-5
+
+
+def less(a, b):
+    """誤差を無視した、組どうしの辞書式比較。"""
+    for x, y in zip(a, b):
+        if abs(x - y) > EPS:
+            return x < y
+    return False
+
+
+def solve(start, options):
+    """start から到達できる全状態の V を、方策反復法で求める。
+
+    options(状態) は (値の組, 次の状態) の候補を返す。
+    """
+    table, todo = {}, [start]
+    while todo:
+        state = todo.pop()
+        if state not in table:
+            best = {}
+            for score, nxt in options(state):
+                if nxt not in best or score < best[nxt]:
+                    best[nxt] = score
+            table[state] = [(score, nxt) for nxt, score in best.items()]
+            todo += best
+    policy = {state: min(found) for state, found in table.items()}
+    while True:
+        # 今の選び方を続けたときの値。2倍、4倍…と先の試合まで足し込む
+        value = {state: score for state, (score, _) in policy.items()}
+        jump = {state: nxt for state, (_, nxt) in policy.items()}
+        weight = GAMMA
+        while weight > 1e-16:
+            value = {s: tuple(a + weight * b for a, b in zip(v, value[jump[s]])) for s, v in value.items()}
+            jump = {s: jump[n] for s, n in jump.items()}
+            weight *= weight
+        changed = False
+        for state, found in table.items():
+            now = ahead(*policy[state], value)
+            for score, nxt in found:
+                other = ahead(score, nxt, value)
+                if less(other, now):
+                    policy[state], now, changed = (score, nxt), other, True
+        if not changed:
+            return value
+
+
+def ahead(score, nxt, value):
+    return tuple(a + GAMMA * b for a, b in zip(score, value[nxt]))
+
 
 SCALE = (10 ** 6, 10 ** 3, 1)  # (違反数, 差の合計, 対象外数) を1つの整数で辞書式に比べる
 
@@ -127,13 +181,17 @@ def minus(a, b):
     return tuple(x - y for x, y in zip(a, b))
 
 
-class Outlook:
-    """ランク別人数だけを使い、t試合目以降の最小値を求める。"""
+# ---------- 手順1: 上位3項目の見通し ----------
+#
+# 試合回数の差を1以内に保つと、出場できる人は「出場回数が少ない人」からに限られる。
+# 少ない人(low)のランク別人数だけを状態とする。
 
-    def __init__(self, counts, rounds):
-        self.counts, self.rounds = counts, rounds
+class Outlook:
+    def __init__(self, counts):
+        self.counts = counts
         self.slots = courts_for(sum(counts)) * PLAYERS_PER_COURT
-        self._memo = {}
+        self.value = solve(counts, lambda low: [(optimum(play), nxt) for play, nxt in self.options(low)])
+        self._best = {}
 
     def options(self, low):
         """(今回出場するランク別人数, 次に出場回数が少ない側になるランク別人数) の候補。"""
@@ -146,31 +204,23 @@ class Outlook:
             for extra in vectors(minus(self.counts, low), self.slots - waiting):
                 yield add(low, extra), minus(self.counts, extra)
 
-    def value(self, t, low):
-        """t試合を終えた時点から最後までの最小値(整数に変換したもの)。"""
-        if t == self.rounds:
-            return 0
-        key = (t, low)
-        if key not in self._memo:
-            self._memo[key] = min(pack(optimum(play)) + self.value(t + 1, nxt)
-                                  for play, nxt in self.options(low))
-        return self._memo[key]
-
-    def best_plays(self, t, low):
-        goal = self.value(t, low)
-        return [play for play, nxt in self.options(low)
-                if pack(optimum(play)) + self.value(t + 1, nxt) == goal]
+    def best_plays(self, low):
+        """V を達成する、次の出場者のランク別人数。"""
+        if low not in self._best:
+            self._best[low] = [play for play, nxt in self.options(low)
+                               if not less(self.value[low], ahead(optimum(play), nxt, self.value))]
+        return self._best[low]
 
 
-# ---------- 手順2: 連続の試合と休みを見通す動的計画法 ----------
+# ---------- 手順2: 連続の試合と休みの見通し ----------
 #
 # 「出場回数が少ない側か」と「直前の連続数」ごとの人数だけを状態とする。
-# ランクを無視するので、残り試合の最小値(Streaks)は、実際に達成できる値の下限になる。
-# この下限で枝刈りしながら、ランクも含めた真の最小値を求める(Schedule)。
+# ランクを無視するので、V は実際に達成できる値の下限になる(Streaks)。
+# 下限からの超過分を、ランクも含めて HORIZON 試合先まで調べ、最も少ない出場者を選ぶ(Schedule)。
 
 NOBODY = (0,) * 5
 STREAKS = (-2, -1, 0, 1, 2)  # 正: 連続試合、負: 連続休み(2回以上は2とみなす)、0: 開始前
-TRIPLE = 1000  # (3連続の数, 2連続試合の数) を1つの整数で辞書式に比べる
+TRIPLE = 10 ** 6  # (3連続の数, 2連続試合の数) を1つの整数で辞書式に比べる
 
 
 def next_streak(streak, plays):
@@ -184,50 +234,47 @@ def streak_cost(streak, plays):
     return TRIPLE * (streak == -2)
 
 
+@lru_cache(maxsize=2 ** 18)
+def move(low, high, play, contest):
+    """play: 枠を争う人のうち、出場する人の連続数別人数。
+
+    contest が真なら少ない人どうしで枠を争い、偽なら少ない人は全員出場する。
+    (増える連続の数, 次の試合の前に少ない側の人, 多い側の人) を返す。
+    """
+    on_court = (play, NOBODY) if contest else (low, play)
+    cost, after = 0, ([0] * len(STREAKS), [0] * len(STREAKS))
+    for was_high, group, on in zip((False, True), (low, high), on_court):
+        for i, streak in enumerate(STREAKS):
+            for plays, n in ((True, on[i]), (False, group[i] - on[i])):
+                if n:
+                    cost += n * streak_cost(streak, plays)
+                    is_high = (was_high or plays) if contest else (was_high and plays)
+                    after[is_high][STREAKS.index(next_streak(streak, plays))] += n
+    return cost, tuple(after[0]), tuple(after[1])
+
+
 class Streaks:
-    def __init__(self, attendance, rounds):
-        self.rounds = rounds
+    def __init__(self, attendance):
         self.slots = courts_for(attendance) * PLAYERS_PER_COURT
         self.start = ((0, 0, attendance, 0, 0), NOBODY)
-        self._memo = {}
+        self.value = solve(self.start, lambda state: [
+            ((cost,), nxt) for cost, nxt in (self.step(state, play) for play in self.choices(state))])
 
-    @staticmethod
-    def move(low, high, play, contest):
-        """play: 枠を争う人のうち、出場する人の連続数別人数。
+    def choices(self, state):
+        low, high = state
+        waiting = sum(low)
+        return vectors(low, self.slots) if waiting >= self.slots else vectors(high, self.slots - waiting)
 
-        contest が真なら少ない人どうしで枠を争い、偽なら少ない人は全員出場する。
-        (増える連続の数, 次の試合の前に少ない側の人, 多い側の人) を返す。
-        """
-        on_court = (play, NOBODY) if contest else (low, play)
-        cost, after = 0, ([0] * len(STREAKS), [0] * len(STREAKS))
-        for was_high, group, on in zip((False, True), (low, high), on_court):
-            for i, streak in enumerate(STREAKS):
-                for plays, n in ((True, on[i]), (False, group[i] - on[i])):
-                    if n:
-                        cost += n * streak_cost(streak, plays)
-                        is_high = (was_high or plays) if contest else (was_high and plays)
-                        after[is_high][STREAKS.index(next_streak(streak, plays))] += n
-        return cost, tuple(after[0]), tuple(after[1])
+    def step(self, state, play):
+        low, high = state
+        cost, low, high = move(low, high, play, sum(low) >= self.slots)
+        return cost, ((low, high) if any(low) else (high, low))
 
-    def step(self, low, high, play):
-        cost, low, high = self.move(low, high, play, sum(low) >= self.slots)
-        return (cost, low, high) if any(low) else (cost, high, low)
-
-    def value(self, t, low, high):
-        if t == self.rounds:
-            return 0
-        key = (t, low, high)
-        if key not in self._memo:
-            waiting = sum(low)
-            choices = (vectors(low, self.slots) if waiting >= self.slots
-                       else vectors(high, self.slots - waiting))
-            self._memo[key] = min(self.total(t, low, high, play) for play in choices)
-        return self._memo[key]
-
-    def total(self, t, low, high, play):
-        """play を選んだとき、次の試合から最後までに増える連続の数の下限。"""
-        cost, low, high = self.step(low, high, play)
-        return cost + self.value(t + 1, low, high)
+    def excess(self, state, play):
+        """play を選んだとき、下限からどれだけ超過するか。"""
+        cost, nxt = self.step(state, play)
+        extra = cost + GAMMA * self.value[nxt][0] - self.value[state][0]
+        return extra if extra > EXCESS_EPS else 0.0
 
 
 class SearchLimit(Exception):
@@ -235,92 +282,103 @@ class SearchLimit(Exception):
 
 
 class Schedule:
-    """上位3項目が最良になる出場者の範囲で、連続の数が最少になる進め方を求める。
+    """上位3項目の V を達成する出場者の範囲で、連続の数の超過が最も少ない進め方を求める。
 
     状態は、ランクごとの (出場回数が少ない側の連続数別人数, 多い側の連続数別人数)。
     """
 
     def __init__(self, outlook, streaks):
         self.outlook, self.streaks = outlook, streaks
-        self.start = tuple(((0, 0, n, 0, 0), NOBODY) for n in outlook.counts)
-        self._failed, self._next = {}, {}
+        self._candidates, self._known, self.choice = {}, {}, {}
         self._nodes = 0
 
-    def candidates(self, t, state, budget):
-        """残りの連続の数が budget 以下になりうる出場者を、見込みの少ない順に返す。
+    def candidates(self, state):
+        """出場者の候補を、[(超過, [picks, ...]), ...] として超過の少ない順に返す。
 
-        出場者は、枠を争う人から出す人数をランクと連続数で分けた表 picks で表す。
+        picks は、枠を争う人から出す人数をランクと連続数で分けた表。
         """
-        low, high = (tuple(map(sum, zip(*(pair[side] for pair in state)))) for side in (0, 1))
+        if state in self._candidates:
+            return self._candidates[state]
+        total_state = tuple(tuple(map(sum, zip(*(pair[side] for pair in state)))) for side in (0, 1))
         low_ranks = tuple(sum(pair[0]) for pair in state)
-        contest = sum(low) >= self.streaks.slots  # 少ない人どうしで枠を争う
+        contest = sum(low_ranks) >= self.streaks.slots  # 少ない人どうしで枠を争う
         stock = [pair[0] if contest else pair[1] for pair in state]
         found = []
-        for play in self.outlook.best_plays(t, low_ranks):
-            need = play if contest else minus(play, low_ranks)
+        for play in self.outlook.best_plays(low_ranks):
             layer = {NOBODY: [()]}
-            for have, n in zip(stock, need):
+            for have, n in zip(stock, play if contest else minus(play, low_ranks)):
                 grown = defaultdict(list)
                 for total, heads in layer.items():
                     for pick in vectors(have, n):
                         grown[add(total, pick)] += [(*head, pick) for head in heads]
                 layer = grown
-            for total, group in layer.items():
-                expected = self.streaks.total(t, low, high, total)
-                if budget is None or expected <= budget:
-                    cost = self.streaks.step(low, high, total)[0]
-                    found += [(expected, cost, picks) for picks in group]
+            found += [(self.streaks.excess(total_state, total), group) for total, group in layer.items()]
         found.sort(key=lambda c: c[0])
+        self._candidates[state] = found
         return found
 
     def after(self, state, picks):
         contest = sum(sum(low) for low, _ in state) >= self.streaks.slots
-        result = [self.streaks.move(low, high, pick, contest)[1:]
-                  for (low, high), pick in zip(state, picks)]
+        result = [move(low, high, pick, contest)[1:] for (low, high), pick in zip(state, picks)]
         if not any(any(low) for low, _ in result):
             result = [(high, low) for low, high in result]
         return tuple(result)
 
-    def reachable(self, t, state, budget):
-        """残りの試合の連続の数を budget 以下にできるか。できる場合は進め方を覚えておく。"""
-        if t == self.streaks.rounds:
-            return True
-        key = (t, state, budget)
-        if key in self._next:
-            return True
-        if self._failed.get((t, state), -1) >= budget:
-            return False
+    def least(self, depth, state, budget):
+        """depth 試合先までの超過の最小値。budget を超える場合は、budget より大きい下限を返す。"""
+        if depth == 0:
+            return 0.0
+        key = (depth, state)
+        bound, exact = self._known.get(key, (0.0, False))
+        if exact:
+            return bound
+        # 浅く調べたときの値は、深く調べたときの下限になる
+        bound = max(bound, self._known.get((depth - 1, state), (0.0, False))[0])
+        if bound > budget + EXCESS_EPS:
+            return bound
         self._nodes += 1
         if self._nodes > NODE_LIMIT:
             raise SearchLimit
-        for _, cost, picks in self.candidates(t, state, budget):
-            if self.reachable(t + 1, self.after(state, picks), budget - cost):
-                self._next[key] = picks
-                return True
-        self._failed[t, state] = budget
-        return False
+        best = float("inf")
+        for extra, group in self.candidates(state):
+            if extra > min(budget, best) + EXCESS_EPS:
+                best = min(best, extra)
+                break
+            hint = self.choice.get((depth - 1, state))  # 浅く調べたときの最良の選び方から試す
+            if hint in group:
+                group = [hint] + [picks for picks in group if picks != hint]
+            for picks in group:
+                limit = max(0.0, min(budget, best) - extra)
+                rest = self.least(depth - 1, self.after(state, picks), limit / GAMMA)
+                if extra + GAMMA * rest < best - EXCESS_EPS:
+                    best = extra + GAMMA * rest
+                    self.choice[key] = picks
+                if best <= max(extra, bound) + EXCESS_EPS:
+                    break
+        self._known[key] = (max(best, bound), best <= budget + EXCESS_EPS)
+        return best
 
-    def check(self, t, state, budget):
-        """reachable と同じ。打ち切ったときは None を返す。"""
+    def check(self, depth, state, budget):
+        """least と同じ。計算量が多すぎて打ち切ったときは None を返す。"""
         self._nodes = 0
         try:
-            return self.reachable(t, state, budget)
+            return self.least(depth, state, budget)
         except SearchLimit:
             return None
 
-    def minimum(self):
-        """1回の開催全体での、連続の数の最小値。打ち切ったときは None。"""
-        budget = self.streaks.value(0, *self.streaks.start)
-        most = self.streaks.slots * self.streaks.rounds  # 2連続試合の数の上限
-        while True:
-            found = self.check(0, self.start, budget)
-            if found is None:
-                return None
-            if found:
-                return budget
-            budget += 1
-            if budget % TRIPLE > most:
-                budget = (budget // TRIPLE + 1) * TRIPLE
+    def minimum(self, state):
+        """(調べた試合数, 超過の最小値) を返す。1試合先から順に深く調べ、打ち切ったら1つ前の結果を使う。"""
+        result, budget = None, 0.0
+        for depth in range(1, HORIZON + 1):
+            while True:
+                found = self.check(depth, state, budget)
+                if found is None:
+                    return result
+                if found <= budget + EXCESS_EPS:
+                    break
+                budget = found
+            result = depth, found
+        return result
 
 
 # ---------- 手順3: 選手の割り当て ----------
@@ -328,18 +386,16 @@ class Schedule:
 class DayMatcher:
     """1回分の組合せを、1試合ずつ決める。参加者は4人以上。"""
 
-    def __init__(self, players, rng, rounds=10):
+    def __init__(self, players, rng):
         if len(players) < PLAYERS_PER_COURT:
             raise ValueError("参加者は4人以上必要です")
         self.players = sorted(players)
         self.rng = rng
         self.courts = courts_for(len(players))
-        self.outlook = Outlook(rank_counts(self.players), rounds)
-        self.streaks = Streaks(len(players), rounds)
+        self.outlook = Outlook(rank_counts(self.players))
+        self.streaks = Streaks(len(players))
         self.schedule = Schedule(self.outlook, self.streaks)
-        self.budget = self.schedule.minimum()  # これから増える連続の数の目標
-        self.exact = self.budget is not None
-        self.done = 0
+        self.shortest_look = HORIZON  # 連続の数を調べた試合数の最小値
         self.streak = {p: 0 for p in self.players}
         self.triple_plays = self.triple_rests = self.double_plays = 0
         self.played = {p: 0 for p in self.players}
@@ -363,10 +419,9 @@ class DayMatcher:
             if self._ways == 1:
                 quads = self._enumerate(must + self._draw(pool))
             else:
-                quads = self._search(must, pool, rank_counts(low))
+                quads = self._search(must, pool)
         courts = [self._court(q)[1] for q in quads]
         self._record(courts)
-        self.done += 1
         return courts
 
     def _streak_counts(self, players):
@@ -381,28 +436,28 @@ class DayMatcher:
         return tuple(self._streak_counts([p for p in players if p.rank == r]) for r in RANKS)
 
     def _choose_lineups(self, pool, low, high):
-        """上位3項目が最良で、連続の数も最少にできる見込みのある出場者を並べる。"""
+        """上位3項目が最良で、連続の数も最少になる見込みのある出場者を並べる。"""
         self._now = self._state(low, high)
-        found = self.schedule.candidates(self.done, self._now, self.budget)
-        if self.budget is None:  # 厳密計算を打ち切ったときは、下限が最も小さいものだけを残す
-            found = [c for c in found if c[0] == found[0][0]]
+        self._depth, self._budget = self.schedule.minimum(self._now)
+        self.shortest_look = min(self.shortest_look, self._depth)
         stock = self._picks(pool)
-        self._lineups = {picks: cost for _, cost, picks in found}
+        self._lineups = {picks: extra for extra, group in self.schedule.candidates(self._now)
+                         if extra <= self._budget + EXCESS_EPS for picks in group}
         self._weights = {picks: prod(comb(n, k) for have, pick in zip(stock, picks)
                                      for n, k in zip(have, pick)) for picks in self._lineups}
         self._ways = sum(self._weights.values())
 
     def _allowed(self, picks):
-        """この出場者を選んでも、連続の数を最少にできるか。"""
+        """この出場者を選んでも、連続の数を最少にできる見込みがあるか。"""
         if picks not in self._lineups:
             return False
-        if self.budget is None:
-            return True
-        ok = self.schedule.check(self.done + 1, self.schedule.after(self._now, picks),
-                                 self.budget - self._lineups[picks])
+        extra = self._lineups[picks]
+        rest = self.schedule.check(self._depth - 1, self.schedule.after(self._now, picks),
+                                   max(0.0, self._budget - extra) / GAMMA)
+        ok = rest is not None and extra + GAMMA * rest <= self._budget + 2 * EXCESS_EPS
         if not ok:
             del self._lineups[picks], self._weights[picks]
-        return bool(ok)
+        return ok
 
     def _draw(self, pool):
         """条件を満たす出場者から、1組を無作為に選ぶ。"""
@@ -410,8 +465,8 @@ class DayMatcher:
             picks = self.rng.choices(list(self._weights), list(self._weights.values()))[0]
             if self._allowed(picks):
                 break
-        else:  # すべて打ち切られた場合は、最初の計算で見つけた進め方に従う
-            picks = self.schedule._next[self.done, self._now, self.budget]
+        else:  # すべて打ち切られた場合は、最小値を求めたときに見つけた進め方に従う
+            picks = self.schedule.choice[self._depth, self._now]
         return [p for r, pick in zip(RANKS, picks) for streak, n in zip(STREAKS, pick)
                 for p in self.rng.sample([p for p in pool if p.rank == r
                                           and self.streak[p] == streak], n)]
@@ -420,8 +475,6 @@ class DayMatcher:
         on_court = {p for court in courts for pair in court for p in pair}
         for p in self.players:
             plays, streak = p in on_court, self.streak[p]
-            if self.budget is not None:
-                self.budget -= streak_cost(streak, plays)
             self.triple_plays += plays and streak == 2
             self.triple_rests += not plays and streak == -2
             self.double_plays += plays and streak >= 1
@@ -470,7 +523,7 @@ class DayMatcher:
         walk(sorted(players), (0, 0), [])
         return best[1]
 
-    def _search(self, must, pool, low):
+    def _search(self, must, pool):
         """出場者とコート分けを、多スタート局所探索で同時に選ぶ。"""
         best_score, best_quads = None, None
         for _ in range(RESTARTS):
@@ -482,30 +535,25 @@ class DayMatcher:
                 self.rng.shuffle(hand)
             quads = [[hands[r].pop() for r in ranks]
                      for ranks in sample_optimal_template(rank_counts(must + chosen), self.rng)]
-            score = self._improve(quads, bench, set(pool), low, bool(must))
+            score = self._improve(quads, bench, set(pool))
             if best_score is None or score < best_score:
                 best_score, best_quads = score, quads
             if best_score[1] == 0:
                 break
         return best_quads
 
-    def _future(self, quads, low, has_must):
-        """この出場者を選んだとき、次の試合以降に残る最小値。"""
-        play = rank_counts([p for q in quads for p in q])
-        if has_must:
-            nxt = minus(self.outlook.counts, minus(play, low))
-        else:
-            nxt = minus(low, play)
-            nxt = nxt if any(nxt) else self.outlook.counts
-        return self.outlook.value(self.done + 1, nxt)
+    @staticmethod
+    def _ideal(quads):
+        """この出場者で達成できる、上位3項目の最小値。"""
+        return pack(optimum(rank_counts([p for q in quads for p in q])))
 
-    def _improve(self, quads, bench, swappable, low, has_must):
+    def _improve(self, quads, bench, swappable):
         """2人の入替え(コート間、または控えとの間)で、良くなる限り続ける。
 
         控えとの入替えは、連続の数の見込みが最少の出場者のまま変わらない場合に限る。
         """
         scores = [self._court(q)[0] for q in quads]
-        future = self._future(quads, low, has_must)
+        ideal = self._ideal(quads)
         improved = True
         while improved:
             improved = False
@@ -533,10 +581,10 @@ class DayMatcher:
                             q[a], bench[b] = bench[b], q[a]
                             continue
                         s = self._court(q)[0]
-                        f = future if same else self._future(quads, low, has_must)
-                        if (s[0] + f, s[1]) < (scores[i][0] + future, scores[i][1]):
-                            scores[i], future = s, f
+                        after = ideal if same else self._ideal(quads)
+                        if (s[0] - after, s[1]) < (scores[i][0] - ideal, scores[i][1]):
+                            scores[i], ideal = s, after
                             improved = True
                         else:
                             q[a], bench[b] = bench[b], q[a]
-        return sum(s[0] for s in scores) + future, sum(s[1] for s in scores)
+        return sum(s[0] for s in scores) - ideal, sum(s[1] for s in scores)

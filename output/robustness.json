@@ -1,20 +1,27 @@
 {
  "search_seeds": 4,
- "all_at_bound": true,
+ "days_at_best": [
+  100,
+  100,
+  100,
+  100
+ ],
  "partner_repeats": [
-  326,
-  324,
-  330,
-  337
+  318,
+  312,
+  314,
+  326
  ],
  "opponent_repeats": [
-  2651,
-  2616,
-  2630,
-  2638
+  2680,
+  2607,
+  2619,
+  2618
  ],
- "same_court_share": 0.1769633507853403,
+ "same_court_share": 0.17813482361159622,
  "resamples": 1000,
+ "checked": 3000,
+ "checked_same": 2999,
  "balanced": {
   "mean": 0.9396416666666688,
   "lo": 0.9229166666666666,
